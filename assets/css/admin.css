@@ -1,0 +1,2724 @@
+/**
+ * Erapex Shipping Admin Base Styles
+ *
+ * Shared styles between Free and Pro versions.
+ * All inline styles have been migrated to CSS classes.
+ *
+ * Organized by functional sections for easy maintenance.
+ *
+ * @package Erapex_Shipping
+ */
+
+/* ==========================================================================
+   1. Base Table Structure and Layout
+   ========================================================================== */
+
+/* Main rules container */
+#erapex-shipping-rules {
+    box-sizing: border-box;
+    color: #1d2327;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.erapex-rules-container {
+    margin-top: 15px;
+    width: 100%;
+}
+
+/* Table wrapper for horizontal scrolling on mobile */
+.erapex-rules-table-wrapper {
+    -webkit-overflow-scrolling: touch;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    max-width: 100%;
+    overflow-x: auto;
+    width: 100%;
+}
+
+/* Main table styling */
+.erapex-rules-table {
+    border-collapse: collapse;
+    table-layout: auto;
+    width: 100%;
+}
+
+/* Table headers */
+.erapex-rules-table th {
+    background: #f6f7f7;
+    border-bottom: 1px solid #dcdcde;
+    color: #1d2327;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 14px 10px;
+    position: sticky;
+    text-align: center;
+    top: 0;
+    vertical-align: middle;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+/* Table cells */
+.erapex-rules-table td {
+    background: inherit;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 12px 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.erapex-rules-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Row hover effect */
+.erapex-rules-table tr:hover td {
+    background-color: #f6f7f7;
+}
+
+/* ==========================================================================
+   2. Column Width Definitions
+   ========================================================================== */
+
+.erapex-col-checkbox {
+    min-width: 36px !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    text-align: center !important;
+}
+
+.erapex-col-name {
+    min-width: 130px !important;
+}
+
+.erapex-col-destination {
+    min-width: 120px !important;
+    position: relative;
+}
+
+.erapex-col-class {
+    min-width: 125px !important;
+}
+
+.erapex-col-weight,
+.erapex-col-value {
+    min-width: 200px !important;
+}
+
+.erapex-col-extended { 
+    min-width: 130px !important;
+}
+
+.erapex-col-cost {
+    min-width: 100px !important;
+}
+
+.erapex-col-actions {
+    min-width: 70px !important;
+    text-align: center !important;
+}
+
+/* ==========================================================================
+   3. Checkbox Styling
+   ========================================================================== */
+
+#erapex-select-all,
+.erapex-rule-checkbox {
+    cursor: pointer;
+    display: inline-block;
+    height: 20px !important;
+    margin: 0;
+    vertical-align: middle;
+    width: 20px !important;
+}
+
+#erapex-select-all:hover,
+.erapex-rule-checkbox:hover {
+    border-color: #2271b1;
+}
+
+.erapex-rule-row.selected td {
+    background-color: #f0f6fc;
+}
+
+/* ==========================================================================
+   4. Form Controls
+   ========================================================================== */
+
+.erapex-rule-input,
+.erapex-rule-select {
+    background: #fff;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    box-sizing: border-box;
+    color: #2c3338;
+    font-family: inherit;
+    font-size: 13px;
+    height: 36px;
+    line-height: 1.4;
+    max-width: 100%;
+    padding: 8px 10px;
+    transition: border-color 0.15s ease-in-out;
+    width: 100% !important;
+}
+
+.erapex-rule-input:focus,
+.erapex-rule-select:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: 2px solid transparent;
+}
+
+.erapex-rule-input::placeholder {
+    color: #8c8f94;
+    opacity: 0.7;
+}
+
+.erapex-rule-select {
+    appearance: none;
+    background-image: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path fill="%23555" d="M6 8.5L2 4h8z"/></svg>');
+    background-position: right 10px center;
+    background-repeat: no-repeat;
+    background-size: 12px;
+    cursor: pointer;
+    padding-right: 32px;
+}
+
+#erapex-rules-body .erapex-rule-input,
+#erapex-rules-body .erapex-rule-select {
+    height: 36px !important;
+}
+
+/* ==========================================================================
+   5. Range Input Fields
+   ========================================================================== */
+
+.erapex-range-container {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+.erapex-range-field {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+}
+
+.erapex-range-sep {
+    color: #646970;
+    flex-shrink: 0;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.erapex-range-container .erapex-rule-input {
+    text-align: center;
+}
+
+/* ==========================================================================
+   6. Cost Container Styling
+   ========================================================================== */
+
+.erapex-cost-container {
+    margin-top: 6px;
+}
+
+.erapex-cost-container .erapex-rule-input {
+    margin-bottom: 6px;
+    max-width: 100%;
+    width: 100%;
+}
+
+.erapex-cost-container .erapex-rule-input:last-child {
+    margin-bottom: 0;
+}
+
+.erapex-cost-type {
+    margin-bottom: 8px;
+}
+
+.erapex-cost-field {
+    margin-bottom: 6px;
+    position: relative;
+}
+
+.erapex-cost-field:last-child {
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   7. Destination Dropdown
+   ========================================================================== */
+
+.erapex-countries-container {
+    background: white;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: none;
+    left: 0;
+    margin-top: 5px;
+    max-height: 300px;
+    overflow-y: auto;
+    position: absolute;
+    right: 0;
+    z-index: 100;
+}
+
+.erapex-countries-container.show {
+    display: block;
+}
+
+.erapex-countries-container .select2-container {
+    width: 100% !important;
+}
+
+.erapex-countries-container .select2-dropdown {
+    border: none !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+.erapex-countries-container .select2-selection--multiple {
+    border: none !important;
+    border-top: 1px solid #dcdcde !important;
+    max-height: 250px !important;
+    min-height: 100px !important;
+    overflow-y: auto !important;
+}
+
+.erapex-countries-toggle {
+    margin-top: 6px;
+}
+
+.erapex-toggle-countries {
+    color: #2271b1;
+    display: inline-block;
+    font-size: 12px;
+    padding: 3px 0;
+    text-decoration: none;
+}
+
+.erapex-toggle-countries:hover {
+    color: #135e96;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   8. Action Buttons
+   ========================================================================== */
+
+.erapex-action-button {
+    align-items: center;
+    background: white;
+    border: 1px solid;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-flex;
+    height: 32px;
+    justify-content: center;
+    transition: all 0.2s ease;
+    width: 32px;
+}
+
+.erapex-action-button .dashicons {
+    font-size: 18px;
+    height: 18px;
+    width: 18px;
+}
+
+.erapex-rule-status.enabled {
+    background-color: #d1fae5;
+    border-color: #10b981;
+    color: #065f46;
+}
+
+.erapex-rule-status.disabled {
+    background-color: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+}
+
+.erapex-rule-status:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transform: scale(1.005);
+}
+
+.erapex-remove-rule {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #991b1b;
+}
+
+.erapex-remove-rule:hover {
+    background: #fee2e2;
+    border-color: #ef4444;
+    box-shadow: 0 2px 4px rgba(153, 27, 27, 0.1);
+    transform: scale(1.005);
+}
+
+.erapex-remove-rule .dashicons {
+    font-size: 16px;
+    height: 16px;
+    width: 16px;
+}
+
+.erapex-actions-container {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    min-height: 36px;
+}
+
+/* Auto-disabled - distinct visual indicator */
+.erapex-rule-status.auto-disabled {
+    position: relative;
+    background-color: #fef3c7 !important;
+    border-color: #f59e0b !important;
+}
+
+.erapex-rule-status.auto-disabled .dashicons {
+    color: #d97706 !important;
+}
+
+.erapex-rule-status.auto-disabled::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 10px;
+    height: 10px;
+    background: #dc2626;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* ==========================================================================
+   9. Bulk Actions Toolbar
+   ========================================================================== */
+
+.erapex-bulk-actions {
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+}
+
+.erapex-bulk-actions.active {
+    background: #f0f6fc;
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+}
+
+.erapex-bulk-toolbar {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.erapex-selected-count {
+    color: #1d2327;
+    font-size: 14px;
+    margin-right: auto;
+    min-width: 150px;
+}
+
+.erapex-selected-count span {
+    color: #646970;
+    font-style: italic;
+}
+
+.erapex-bulk-actions.active .erapex-selected-count span {
+    color: #1d2327;
+    font-style: normal;
+}
+
+.erapex-quick-actions {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+}
+
+.erapex-quick-actions button {
+    font-size: 13px;
+    font-weight: 400;
+    height: 32px;
+    padding: 6px 12px;
+}
+
+.erapex-bulk-action-select {
+    font-size: 13px;
+    height: 32px;
+    max-width: 100%;
+    padding: 0 8px;
+    width: 200px;
+}
+
+.erapex-apply-bulk-action {
+    font-size: 13px;
+    font-weight: 400;
+    height: 32px;
+    min-width: 80px;
+    padding: 0 12px;
+}
+
+.erapex-bulk-action-select:disabled,
+.erapex-apply-bulk-action:disabled {
+    background-color: #f0f0f0;
+    border-color: #ddd;
+    color: #999;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ==========================================================================
+   10. Rules Action Buttons
+   ========================================================================== */
+
+.erapex-rules-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-start;
+    margin-top: 15px;
+}
+
+.erapex-rules-actions .button,
+#erapex-add-first-rule,
+#erapex-add-rule,
+.erapex-import-rules,
+.erapex-export-rules,
+#erapex-validate-save {
+    align-items: center !important;
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    gap: 6px !important;
+    height: 36px !important;
+    justify-content: center !important;
+    line-height: 1.4 !important;
+    padding: 8px 12px !important;
+    vertical-align: middle !important;
+}
+
+.erapex-rules-actions .button .dashicons,
+#erapex-add-first-rule .dashicons,
+#erapex-add-rule .dashicons,
+.erapex-import-rules .dashicons,
+.erapex-export-rules .dashicons,
+#erapex-validate-save .dashicons {
+    font-size: 18px !important;
+    height: 18px !important;
+    line-height: 1 !important;
+    vertical-align: middle !important;
+    width: 18px !important;
+}
+
+/* ==========================================================================
+   11. Empty State
+   ========================================================================== */
+
+.erapex-empty-state {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.erapex-empty-state p {
+    color: #646970;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* ==========================================================================
+   12. Validation and Error States
+   ========================================================================== */
+
+.erapex-rule-input.error {
+    background-color: #fff5f5 !important;
+    border-color: #d63638 !important;
+}
+
+.erapex-error-message {
+    color: #d63638;
+    display: none;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.erapex-range-field .erapex-error-message {
+    background: #fff;
+    border: 1px solid #d63638;
+    border-radius: 2px;
+    bottom: -20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    left: 0;
+    padding: 2px 4px;
+    position: absolute;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+/* ==========================================================================
+   13. Conflict Detection
+   ========================================================================== */
+
+.erapex-conflict-high {
+    background-color: #fff0f0 !important;
+    border-left: 3px solid #dc3232;
+}
+
+.erapex-conflict-medium {
+    background-color: #fff9e6 !important;
+    border-left: 3px solid #f0b849;
+}
+
+.erapex-conflict-low {
+    background-color: #f0f6fc !important;
+    border-left: 3px solid #2271b1;
+}
+
+.erapex-toggle-highlight {
+    align-items: center !important;
+    display: inline-flex !important;
+    gap: 6px !important;
+    height: 36px !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    padding: 0 12px !important;
+}
+
+.erapex-toggle-highlight .dashicons {
+    align-items: center !important;
+    display: inline-flex !important;
+    font-size: 16px !important;
+    height: 16px !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    vertical-align: middle !important;
+    width: 16px !important;
+}
+
+/* Conflict insight message */
+.erapex-conflict-insight {
+    padding: 8px 15px 8px 34px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   14. Unified Feedback Messages
+   ========================================================================== */
+
+.erapex-save-success {
+    background: #edfaef !important;
+    border-left: 4px solid #46b450 !important;
+    margin: 15px 0 !important;
+    padding: 12px 15px !important;
+    border-radius: 4px !important;
+}
+
+.erapex-save-success p {
+    margin: 0 !important;
+    color: #2c5b2d !important;
+    font-weight: normal !important;
+}
+
+.erapex-save-success .dashicons {
+    color: #46b450 !important;
+    margin-right: 8px !important;
+    vertical-align: middle !important;
+}
+
+.erapex-save-success strong {
+    font-weight: 600 !important;
+    color: #2c5b2d !important;
+}
+
+.erapex-save-success .message-content {
+    margin-left: 26px;
+    margin-top: 5px;
+}
+
+.erapex-save-success .message-content p {
+    margin: 5px 0 !important;
+    font-size: 12px !important;
+    font-weight: normal !important;
+}
+
+.erapex-save-errors {
+    background: #fbeaea !important;
+    border: 1px solid #f5c6c6 !important;
+    border-left: 4px solid #dc3232 !important;
+    border-radius: 4px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+    margin: 10px 0 20px !important;
+    padding: 15px 20px !important;
+}
+
+.erapex-save-errors p {
+    color: #1d2327 !important;
+    font-weight: 600 !important;
+    margin: 0 0 10px !important;
+}
+
+.erapex-save-errors p:not(:first-of-type) {
+    font-weight: normal !important;
+}
+
+.erapex-save-errors p:last-child {
+    margin-bottom: 0 !important;
+}
+
+.erapex-save-errors strong {
+    font-weight: 600 !important;
+    color: inherit !important;
+}
+
+.erapex-save-errors ul {
+    list-style-type: disc !important;
+    margin: 5px 0 15px 20px !important;
+    padding-left: 0 !important;
+}
+
+.erapex-save-errors li {
+    color: #50575e !important;
+    line-height: 1.5 !important;
+    margin-bottom: 5px !important;
+    font-size: 13px !important;
+    font-weight: normal !important;
+}
+
+.erapex-save-errors .dashicons {
+    color: #dc3232 !important;
+    margin-right: 8px !important;
+    vertical-align: middle !important;
+}
+
+/* ==========================================================================
+   15. Quick Summary Bar (Conflict Detection)
+   ========================================================================== */
+
+.erapex-quick-summary {
+    align-items: center;
+    background: #fff3cd;
+    border: 1px solid #ffeeba;
+    border-left: 4px solid #f0b849;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    display: flex;
+    font-size: 14px;
+    gap: 10px;
+    margin: 15px 0 10px;
+    padding: 12px 15px;
+}
+
+.erapex-quick-summary .dashicons {
+    color: #f0b849;
+    font-size: 20px;
+    height: 20px;
+    width: 20px;
+    flex-shrink: 0;
+}
+
+.erapex-quick-summary strong {
+    color: #856404;
+    font-weight: 600;
+}
+
+.erapex-quick-summary a {
+    color: #2271b1;
+    font-weight: 500;
+    margin-left: auto;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.erapex-quick-summary a:hover {
+    color: #135e96;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   16. Semantic Enhancements - Warning & Info Variants
+   ========================================================================== */
+
+.erapex-save-errors.is-warning {
+    background: #fff3cd !important;
+    border: 1px solid #ffeeba !important;
+    border-left: 4px solid #f0b849 !important;
+    box-shadow: 0 2px 8px rgba(240, 184, 73, 0.1) !important;
+}
+
+.erapex-save-errors.is-warning p {
+    color: #856404 !important;
+}
+
+.erapex-save-errors.is-warning .dashicons {
+    color: #f0b849 !important;
+}
+
+.erapex-save-errors.is-warning li {
+    color: #856404 !important;
+}
+
+.erapex-save-success.is-info {
+    background: #f0f6fc !important;
+    border-left-color: #2271b1 !important;
+}
+
+.erapex-save-success.is-info p {
+    color: #1d2327 !important;
+}
+
+.erapex-save-success.is-info .dashicons {
+    color: #2271b1 !important;
+}
+
+/* ==========================================================================
+   17. Save Button Loading Indicator
+   ========================================================================== */
+
+.erapex-save-loading {
+    background: #f0f6fc !important;
+    border-left: 4px solid #2271b1 !important;
+    margin: 15px 0 !important;
+    padding: 12px 15px !important;
+    border-radius: 4px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.erapex-save-loading .spinner {
+    float: none !important;
+    margin: 0 !important;
+    visibility: visible !important;
+}
+
+.erapex-save-loading p,
+.erapex-save-loading span {
+    margin: 0 !important;
+    color: #1d2327 !important;
+}
+
+/* ==========================================================================
+   18. Method Title and Tax Status
+   ========================================================================== */
+
+#woocommerce_erapex_shipping_title,
+#woocommerce_erapex_shipping_tax_status {
+    box-sizing: border-box;
+    border-radius: 4px;
+    border: 1px solid #8c8f94;
+    background-color: #fff;
+    height: 36px;
+    line-height: 1.4;
+}
+
+#woocommerce_erapex_shipping_title {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+#woocommerce_erapex_shipping_tax_status {
+    font-size: 13px;
+    padding: 0 28px 0 10px;
+}
+
+#woocommerce_erapex_shipping_title:focus,
+#woocommerce_erapex_shipping_tax_status:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: 2px solid transparent;
+}
+
+/* ==========================================================================
+   19. Select2 Compatibility
+   ========================================================================== */
+
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple {
+    border-color: #8c8f94 !important;
+    border-radius: 3px !important;
+    min-height: 36px !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    font-size: 13px !important;
+    line-height: 34px !important;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__rendered {
+    min-height: 34px !important;
+}
+
+.erapex-countries-select {
+    height: 80px !important;
+    min-height: 80px !important;
+    width: 100% !important;
+}
+
+/* ==========================================================================
+   20. Modal Styles
+   ========================================================================== */
+
+.erapex-modal {
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 9999;
+}
+
+.erapex-modal-content {
+    background: white;
+    border-radius: 4px;
+    max-height: 80vh;
+    max-width: 500px;
+    overflow-y: auto;
+    padding: 20px;
+    width: 90%;
+}
+
+.erapex-close-dialog,
+.erapex-modal-close,
+.close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    margin: 0;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    font-size: 24px;
+    font-weight: normal;
+    line-height: 1;
+    color: #666;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.erapex-close-dialog:hover,
+.erapex-modal-close:hover,
+.close-btn:hover {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.dialog-header,
+.erapex-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.dialog-title,
+.erapex-modal-header h3 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.3;
+    flex: 1;
+    padding-right: 10px;
+}
+
+/* ==========================================================================
+   21. Import/Export Dialog
+   ========================================================================== */
+
+.erapex-export-scope {
+    border-left: 3px solid #2271b1;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #f0f6fc;
+    border-radius: 4px;
+}
+
+.erapex-export-scope .unsaved-warning {
+    margin: 5px 0 0;
+    color: #856404;
+    font-size: 12px;
+}
+
+.erapex-format-selection {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 6px;
+}
+
+.erapex-format-selection .format-label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.erapex-format-option {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.erapex-format-option:hover {
+    background-color: #f6f7f7;
+}
+
+.erapex-format-option.disabled {
+    opacity: 0.8;
+    cursor: default;
+}
+
+.erapex-format-option.disabled:hover {
+    background-color: #fff;
+}
+
+.erapex-format-option input[type="radio"] {
+    margin-right: 12px;
+}
+
+.erapex-format-option span {
+    flex: 1;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.erapex-file-upload {
+    margin-bottom: 15px;
+}
+
+#erapex-import-file {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+
+.file-preview {
+    display: none;
+    padding: 10px;
+    background: #f6f7f7;
+    border-radius: 3px;
+    margin-top: 10px;
+}
+
+.file-preview .preview-content {
+    max-height: 200px;
+    overflow: auto;
+    font-size: 12px;
+    margin: 5px 0 0 0;
+    background: white;
+    padding: 10px;
+    border: 1px solid #ddd;
+    white-space: pre-wrap;
+}
+
+.erapex-import-mode {
+    margin-bottom: 15px;
+}
+
+.erapex-import-mode .mode-label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.erapex-import-mode .mode-option {
+    display: block;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.erapex-import-mode input[type="radio"] {
+    margin-right: 8px;
+}
+
+.dialog-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.dialog-actions .button {
+    flex: 1;
+    padding: 5px 16px;
+    height: auto;
+}
+
+.dialog-results {
+    margin-top: 15px;
+}
+
+.dialog-loading {
+    padding: 15px;
+    background: #f0f6fc;
+    border-left: 4px solid #2271b1;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dialog-loading .spinner {
+    float: none;
+    margin: 0;
+    visibility: visible;
+}
+
+.dialog-loading span {
+    color: #1d2327;
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   22. Free Version Marketing Banner (Status Card)
+   ========================================================================== */
+
+.erapex-status-card {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 12px;
+    padding: 25px 30px;
+    margin-top: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.erapex-status-card .status-icon {
+    font-size: 48px;
+    margin-right: 25px;
+    flex-shrink: 0;
+}
+
+.erapex-status-card .status-content {
+    flex: 1;
+}
+
+.erapex-status-card h2 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    line-height: 1.3;
+}
+
+.erapex-status-card p {
+    margin: 0 0 15px;
+    color: #646970;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.erapex-status-card .feature-badges {
+    margin-top: 15px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.erapex-status-card .feature-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #edfaef;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.erapex-status-card .feature-badge .dashicons {
+    color: #46b450;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.erapex-status-card > div:last-child {
+    flex-shrink: 0;
+    margin-left: 20px;
+}
+
+/* ==========================================================================
+   23. Marketing Banner
+   ========================================================================== */
+
+.erapex-pro-marketing {
+    margin-top: 30px;
+    border: 1px solid #c5d9ed;
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 0;
+    background: linear-gradient(135deg, #f9f9f9 0%, #fff 100%);
+}
+
+.erapex-pro-marketing .marketing-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.erapex-pro-marketing .marketing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+}
+
+.erapex-pro-marketing .feature-preview {
+    padding: 25px;
+    border-right: 1px solid #e5e5e5;
+}
+
+.erapex-pro-marketing .feature-title {
+    margin: 0 0 15px;
+    font-size: 18px;
+    color: #1d2327;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.erapex-pro-marketing .feature-title .dashicons {
+    color: #ffb900;
+}
+
+.erapex-pro-marketing .pain-fix-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.erapex-pro-marketing .pain-fix-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.erapex-pro-marketing .pain-card,
+.erapex-pro-marketing .fix-card {
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.erapex-pro-marketing .pain-card {
+    background: #f0f6fc;
+}
+
+.erapex-pro-marketing .fix-card {
+    background: #edfaef;
+}
+
+.erapex-pro-marketing .pain-title,
+.erapex-pro-marketing .fix-title {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.erapex-pro-marketing .pain-title {
+    color: #2271b1;
+}
+
+.erapex-pro-marketing .fix-title {
+    color: #46b450;
+}
+
+.erapex-pro-marketing .pain-text,
+.erapex-pro-marketing .fix-text {
+    font-size: 13px;
+}
+
+.erapex-pro-marketing .demo-preview {
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+    padding: 15px;
+}
+
+.erapex-pro-marketing .demo-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.erapex-pro-marketing .demo-header .dashicons {
+    color: #2271b1;
+}
+
+.erapex-pro-marketing .demo-list {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    color: #50575e;
+    flex-wrap: wrap;
+}
+
+.erapex-pro-marketing .offer-section {
+    padding: 25px;
+    background: linear-gradient(135deg, #f0f6fc 0%, #e3f0fa 100%);
+    text-align: center;
+}
+
+.erapex-pro-marketing .offer-badge {
+    display: inline-block;
+    background: #fff;
+    padding: 6px 15px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2271b1;
+    border: 1px solid #c5d9ed;
+    margin-bottom: 20px;
+}
+
+.erapex-pro-marketing .price {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1d2327;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.erapex-pro-marketing .price-period {
+    font-size: 14px;
+    font-weight: normal;
+    color: #50575e;
+}
+
+.erapex-pro-marketing .guarantee-badge {
+    display: inline-block;
+    background: #46b450;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+.erapex-pro-marketing .roi-calculator {
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.erapex-pro-marketing .roi-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.erapex-pro-marketing .roi-highlight {
+    color: #46b450;
+}
+
+.erapex-pro-marketing .upgrade-btn {
+    display: inline-block;
+    padding: 13px 32px;
+    height: auto;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 0 auto 5px;
+    text-decoration: none;
+    width: auto;
+    box-sizing: border-box;
+}
+
+.erapex-pro-marketing .footer-badges {
+    background: #f6f7f7;
+    padding: 12px 25px;
+    border-top: 1px solid #dcdcde;
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.erapex-pro-marketing .footer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.erapex-pro-marketing .footer-badge .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.erapex-pro-marketing .guarantee-text {
+    font-size: 11px;
+    text-align: center;
+    color: #50575e;
+    margin: 5px 0 0;
+}
+
+.erapex-pro-marketing .erapex-settings-link {
+    color: #2271b1;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* ==========================================================================
+   24. Feature Comparison Section
+   ========================================================================== */
+
+.erapex-feature-section {
+    margin-top: 50px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.erapex-feature-header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.erapex-feature-header h4 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    font-weight: 600;
+    color: #1d2327;
+    line-height: 1.3;
+}
+
+.erapex-feature-header p {
+    margin: 0;
+    color: #50575e;
+    font-size: 16px;
+}
+
+.erapex-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.erapex-plan-card {
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.erapex-plan-card:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+}
+
+.erapex-plan-current-plan {
+    border: 2px solid #46b450;
+    box-shadow: 0 8px 24px rgba(70, 180, 80, 0.15);
+}
+
+.erapex-plan-header {
+    padding: 25px 25px 20px;
+    position: relative;
+    text-align: center;
+    min-height: 100px;
+}
+
+/* Plan badge - desktop positioning */
+.erapex-plan-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #50575e;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    z-index: 1;
+    white-space: nowrap;
+}
+
+.erapex-plan-badge.current {
+    background: #46b450;
+}
+
+.erapex-plan-header h3 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.erapex-plan-lite .erapex-plan-header {
+    background: #f6f7f7;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.erapex-plan-lite h3 {
+    color: #50575e;
+}
+
+.erapex-plan-pro .erapex-plan-header {
+    background: linear-gradient(135deg, #f0f6fc, #e3f0fa);
+    border-bottom: 1px solid #c5d9ed;
+}
+
+.erapex-plan-pro h3 {
+    color: #2271b1;
+}
+
+.erapex-plan-enterprise .erapex-plan-header {
+    background: linear-gradient(135deg, #fcf9e8, #faf3d7);
+    border-bottom: 1px solid #e5dba6;
+}
+
+.erapex-plan-enterprise h3 {
+    color: #b2621e;
+}
+
+.erapex-plan-subtitle {
+    font-size: 14px;
+    color: #646970;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.erapex-plan-price {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.erapex-plan-period {
+    font-size: 14px;
+    color: #646970;
+    margin-bottom: 15px;
+}
+
+.erapex-plan-body {
+    padding: 25px;
+    flex: 1;
+}
+
+.erapex-plan-description {
+    margin: 0 0 20px;
+    color: #1d2327;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.erapex-plan-features {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.erapex-plan-features li {
+    margin-bottom: 16px;
+    display: flex;
+    align-items: flex-start;
+    color: #3c434a;
+    font-size: 14px;
+}
+
+.erapex-plan-features .dashicons {
+    margin-right: 12px;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.feature-yes .dashicons {
+    color: #46b450;
+}
+
+.feature-text {
+    flex: 1;
+    line-height: 1.5;
+}
+
+.feature-desc {
+    display: block;
+    color: #646970;
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.feature-highlight .feature-text strong {
+    color: #2271b1;
+}
+
+.erapex-value-highlights {
+    background: #f0f6fc;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.erapex-value-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.erapex-value-item .dashicons {
+    color: #46b450;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.erapex-roi-calculator {
+    background: #fef8e7;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+    border: 1px solid #f0dca4;
+}
+
+.erapex-roi-calculator h4 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    color: #996300;
+}
+
+.erapex-roi-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.erapex-roi-table td {
+    padding: 6px 0;
+    font-size: 13px;
+    border-bottom: 1px solid #f0dca4;
+}
+
+.erapex-roi-table td:last-child {
+    color: #646970;
+    font-size: 12px;
+    text-align: right;
+}
+
+.erapex-roi-table tr:last-child td {
+    border-bottom: none;
+}
+
+.erapex-roi-input {
+    width: 60px;
+}
+
+.erapex-business-use-case {
+    background: #f0f6fc;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.erapex-business-use-case .use-case-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.erapex-plan-footer {
+    padding: 20px 25px;
+    background: #f6f7f7;
+    border-top: 1px solid #dcdcde;
+    text-align: center;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.erapex-plan-footer .button-hero {
+    min-width: 200px;
+    padding: 12px 24px;
+    height: auto;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.erapex-plan-current-text {
+    color: #46b450;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.erapex-plan-current-text::before {
+    content: "✓";
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.erapex-guarantee {
+    font-size: 12px;
+    color: #46b450;
+    font-weight: 500;
+}
+
+.erapex-compare-note {
+    text-align: center;
+    background: #f6f7f7;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #1d2327;
+}
+
+/* ==========================================================================
+   25. FAQ Section
+   ========================================================================== */
+
+.erapex-faq-section {
+    margin-top: 50px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 16px;
+    padding: 30px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.erapex-faq-section h4 {
+    margin: 0 0 25px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #1d2327;
+    line-height: 1.3;
+}
+
+.erapex-faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.erapex-faq-item {
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 20px;
+}
+
+.erapex-faq-question {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #2271b1;
+    cursor: pointer;
+}
+
+.erapex-faq-answer {
+    color: #50575e;
+    font-size: 14px;
+    line-height: 1.6;
+    padding-left: 26px;
+}
+
+.erapex-faq-cta {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #dcdcde;
+}
+
+.erapex-faq-cta .button {
+    padding: 10px 30px;
+    height: auto;
+    font-size: 15px;
+}
+
+/* ==========================================================================
+   26. Upgrade CTA
+   ========================================================================== */
+
+.erapex-upgrade-cta {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 40px 0;
+}
+
+.erapex-upgrade-cta h3 {
+    color: white;
+    font-size: 28px;
+    margin: 0 0 15px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.erapex-upgrade-cta p {
+    font-size: 18px;
+    margin-bottom: 25px;
+    opacity: 0.9;
+}
+
+.erapex-upgrade-cta .button-hero {
+    background: white;
+    color: #764ba2;
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    height: auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.erapex-upgrade-cta .button-hero:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   27. Default Admin Notice (Global)
+   ========================================================================== */
+
+.erapex-shipping-notice[data-notice] {
+    padding: 12px 50px 12px 15px !important;
+    margin: 10px 0 !important;
+    position: relative;
+}
+
+/* Use !important to prevent WordPress core from overriding */
+.erapex-shipping-notice[data-notice] .notice-container {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    flex-wrap: wrap !important;
+}
+
+.erapex-shipping-notice[data-notice] .notice-content {
+    flex: 1 !important;
+    min-width: 200px !important;
+}
+
+.erapex-shipping-notice[data-notice] .notice-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+.erapex-shipping-notice[data-notice] .notice-text {
+    color: #50575e;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.erapex-shipping-notice[data-notice] .notice-icon-wrapper {
+    font-size: 24px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.erapex-shipping-notice[data-notice="wc_dashboard"] .notice-icon-wrapper {
+    background: #2271b1;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    font-size: 20px;
+}
+
+.erapex-shipping-notice[data-notice] .notice-actions {
+    display: flex !important;
+    gap: 10px !important;
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+}
+
+.erapex-status-card .notice-button,
+.erapex-shipping-notice[data-notice] .notice-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 16px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.erapex-status-card .notice-button .dashicons,
+.erapex-shipping-notice[data-notice] .notice-button .dashicons {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+}
+
+/* Plugin list page specific */
+.erapex-shipping-notice[data-notice="plugins_upgrade"] .feature-badges {
+    display: flex;
+    gap: 15px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.erapex-shipping-notice[data-notice="plugins_upgrade"] .feature-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #edfaef;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.erapex-shipping-notice[data-notice="plugins_upgrade"] .feature-badge .dashicons {
+    color: #46b450;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.erapex-shipping-notice[data-notice="plugins_upgrade"] .offer-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #8c8f94;
+    border-top: 1px solid #e5e5e5;
+    padding-top: 8px;
+}
+
+/* Page backgrounds */
+.erapex-shipping-notice[data-notice="plugins_upgrade"] {
+    background: linear-gradient(135deg, #f0f6fc 0%, #fff 100%) !important;
+}
+
+.erapex-shipping-notice[data-notice="shipping_tab"] {
+    background: #f0f6fc !important;
+}
+
+/* ==========================================================================
+   28. Responsive Styles
+   ========================================================================== */
+
+@media screen and (max-width: 1200px) {
+    .erapex-plan-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .erapex-plan-card:last-child {
+        grid-column: span 2;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .erapex-faq-grid {
+        grid-template-columns: 1fr;
+    }
+    .erapex-business-use-case .use-case-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 782px) {
+    /* Bulk actions toolbar */
+    .erapex-bulk-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .erapex-selected-count {
+        background: rgba(0, 0, 0, 0.02);
+        border-radius: 6px;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        margin-right: 0;
+        min-width: auto;
+        order: 1;
+        padding: 8px 0;
+        text-align: center;
+    }
+    
+    .erapex-quick-actions {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: 1fr 1fr;
+        order: 2;
+        width: 100%;
+    }
+    
+    .erapex-quick-actions button {
+        font-size: 13px !important;
+        font-weight: 500 !important;
+        height: 36px !important;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+    
+    .erapex-bulk-action-select {
+        font-size: 13px !important;
+        font-weight: 500 !important;
+        height: 36px !important;
+        order: 3;
+        padding: 0 12px !important;
+        width: 100% !important;
+    }
+    
+    .erapex-apply-bulk-action {
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        height: 38px !important;
+        order: 4;
+        padding: 0 16px !important;
+        width: 100% !important;
+    }
+    
+    /* Rules action buttons */
+    .erapex-rules-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .erapex-rules-actions .button,
+    #erapex-add-rule,
+    .erapex-import-rules,
+    .erapex-export-rules {
+        justify-content: center;
+        text-align: center;
+        width: 100%;
+    }
+    
+    /* Action column buttons */
+    .erapex-actions-container {
+        align-items: center;
+        flex-direction: column;
+        gap: 6px;
+    }
+    
+    .erapex-action-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 32px;
+        margin-bottom: 4px;
+        min-height: 36px;
+        min-width: 36px;
+        width: 100%;
+    }
+    
+    /* Countries dropdown */
+    .erapex-countries-container {
+        left: 50% !important;
+        max-height: 60vh !important;
+        max-width: 300px !important;
+        position: fixed !important;
+        top: calc(45% - 50px) !important;
+        transform: translate(-50%, -50%) !important;
+        width: calc(100% - 40px) !important;
+        z-index: 10001 !important;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2) !important;
+    }
+    
+    /* Default notice responsive */
+    .erapex-shipping-notice[data-notice] .notice-container {
+        flex-direction: column !important;
+        text-align: center !important;
+    }
+    
+    .erapex-shipping-notice[data-notice] .notice-actions {
+        justify-content: center !important;
+        margin-left: 0 !important;
+    }
+    
+    /* Plugin list page badges */
+    .erapex-shipping-notice[data-notice="plugins_upgrade"] .feature-badges {
+        justify-content: center;
+    }
+    
+    /* Feature comparison responsive - fix current plan badge */
+    .erapex-plan-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .erapex-plan-card:last-child {
+        grid-column: auto;
+    }
+    
+    /* Fix: Move badge to relative positioning on mobile to prevent overlap */
+    .erapex-plan-badge {
+        position: relative;
+        top: auto;
+        right: auto;
+        display: inline-block;
+        margin-bottom: 12px;
+    }
+    
+    .erapex-plan-header {
+        padding: 20px 15px 15px;
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .erapex-plan-badge.current {
+        order: -1;
+        margin-bottom: 10px;
+    }
+    
+    .erapex-plan-header h3 {
+        margin-top: 0;
+        margin-bottom: 5px;
+    }
+    
+    .erapex-plan-subtitle {
+        margin-bottom: 10px;
+    }
+    
+    /* FAQ section responsive */
+    .erapex-faq-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .erapex-faq-section {
+        padding: 20px;
+    }
+    
+    .erapex-faq-section h4 {
+        font-size: 22px;
+    }
+    
+    /* Status card responsive */
+    .erapex-status-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .erapex-status-card .status-icon {
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+    
+    .erapex-status-card .feature-badges {
+        justify-content: center;
+    }
+    
+    .erapex-status-card > div:last-child {
+        margin-left: 0;
+        margin-top: 15px;
+    }
+    
+    /* Marketing banner responsive */
+    .erapex-pro-marketing .marketing-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .erapex-pro-marketing .feature-preview {
+        border-right: none;
+        border-bottom: 1px solid #e5e5e5;
+    }
+    
+    .erapex-pro-marketing .pain-fix-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .erapex-pro-marketing .demo-list {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    /* Quick summary responsive */
+    .erapex-quick-summary {
+        align-items: flex-start;
+        flex-direction: column;
+        text-align: left;
+    }
+    
+    .erapex-quick-summary a {
+        margin-left: 0;
+        margin-top: 5px;
+    }
+    
+    .erapex-rule-counter {
+        position: absolute !important;
+        right: 0;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+    }
+    
+    /* Select2 responsive */
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        font-size: 14px !important;
+        line-height: 36px !important;
+    }
+    
+    .select2-container--default .select2-selection--single {
+        height: 38px !important;
+    }
+    
+    .erapex-rule-select,
+    .erapex-rule-input {
+        font-size: 14px !important;
+    }
+    
+    #woocommerce_erapex_shipping_title,
+    #woocommerce_erapex_shipping_tax_status {
+        font-size: 14px !important;
+        height: 40px !important;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .erapex-plan-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .erapex-plan-card:last-child {
+        grid-column: auto;
+    }
+    
+    .erapex-faq-section {
+        padding: 20px;
+    }
+    
+    .erapex-faq-section h4 {
+        font-size: 22px;
+    }
+    
+    .erapex-upgrade-cta {
+        padding: 30px 20px;
+    }
+    
+    .erapex-upgrade-cta h3 {
+        font-size: 24px;
+    }
+    
+    .erapex-feature-header h4 {
+        font-size: 22px;
+    }
+    
+    .erapex-quick-summary,
+    .erapex-save-errors {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+    
+    /* Feature comparison mobile fine-tuning */
+    .erapex-plan-badge {
+        font-size: 11px;
+        padding: 3px 10px;
+    }
+    
+    .erapex-plan-header h3 {
+        font-size: 24px;
+    }
+    
+    .erapex-plan-price {
+        font-size: 28px;
+    }
+    
+    .erapex-plan-body {
+        padding: 20px;
+    }
+    
+    .erapex-plan-features li {
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+    
+    .erapex-value-item {
+        font-size: 13px;
+    }
+    
+    .erapex-roi-calculator {
+        padding: 12px;
+    }
+    
+    .erapex-roi-table td {
+        font-size: 12px;
+        padding: 4px 0;
+    }
+    
+    .erapex-plan-footer .button-hero {
+        min-width: 160px;
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    /* Default notice mobile */
+    .erapex-shipping-notice[data-notice] .notice-actions {
+        flex-direction: column !important;
+        width: 100% !important;
+    }
+    
+    .erapex-shipping-notice[data-notice] .notice-button {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+    
+    /* Action buttons mobile */
+    .erapex-actions-container {
+        gap: 4px;
+    }
+    
+    .erapex-action-button {
+        height: 30px;
+        min-width: 30px;
+    }
+    
+    .erapex-action-button .dashicons {
+        font-size: 14px;
+        height: 14px;
+        width: 14px;
+    }
+    
+    /* Marketing banner mobile */
+    .erapex-pro-marketing .feature-preview,
+    .erapex-pro-marketing .offer-section {
+        padding: 15px !important;
+    }
+    
+    .erapex-pro-marketing .price {
+        font-size: 24px !important;
+    }
+    
+    .erapex-pro-marketing .upgrade-btn {
+        font-size: 12px !important;
+        padding: 10px 12px !important;
+    }
+    
+    /* Status card mobile */
+    .erapex-status-card {
+        padding: 16px;
+    }
+    
+    .erapex-status-card .status-icon {
+        font-size: 40px;
+        margin-bottom: 16px;
+    }
+    
+    .erapex-status-card h2 {
+        font-size: 20px;
+    }
+    
+    /* Rule counter mobile */
+    .erapex-rule-counter .counter-badge {
+        padding: 3px 6px;
+        font-size: 11px;
+    }
+    
+    /* Feature comparison mobile */
+    .erapex-plan-badge {
+        font-size: 10px;
+        padding: 2px 8px;
+    }
+    
+    .erapex-plan-header h3 {
+        font-size: 22px;
+    }
+    
+    .erapex-plan-price {
+        font-size: 24px;
+    }
+    
+    .erapex-plan-period {
+        font-size: 12px;
+    }
+    
+    .erapex-plan-subtitle {
+        font-size: 12px;
+    }
+    
+    .erapex-plan-features .dashicons {
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+        margin-right: 8px;
+    }
+    
+    .feature-desc {
+        font-size: 11px;
+    }
+    
+    .erapex-value-item {
+        gap: 8px;
+    }
+    
+    .erapex-value-item .dashicons {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+    }
+    
+    .erapex-roi-calculator h4 {
+        font-size: 14px;
+    }
+    
+    .erapex-roi-table td {
+        display: block;
+        text-align: left;
+        padding: 4px 0;
+    }
+    
+    .erapex-roi-table td:first-child {
+        font-weight: 600;
+    }
+    
+    .erapex-plan-footer .button-hero {
+        min-width: 100%;
+        width: 100%;
+        padding: 10px 16px;
+    }
+    
+    /* FAQ section mobile */
+    .erapex-faq-section {
+        padding: 15px;
+    }
+    
+    .erapex-faq-section h4 {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+    
+    .erapex-faq-question {
+        font-size: 14px;
+    }
+    
+    .erapex-faq-answer {
+        font-size: 12px;
+        padding-left: 15px;
+    }
+    
+    .erapex-faq-cta .button {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Select2 mobile */
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        font-size: 13px !important;
+        line-height: 34px !important;
+    }
+    
+    .select2-container--default .select2-selection--single {
+        height: 36px !important;
+    }
+    
+    #woocommerce_erapex_shipping_title,
+    #woocommerce_erapex_shipping_tax_status {
+        font-size: 13px !important;
+        height: 38px !important;
+    }
+}
+
+@media screen and (max-width: 360px) {
+    /* Rules action buttons extra small */
+    .erapex-rules-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .erapex-rules-actions .button,
+    #erapex-add-rule,
+    .erapex-import-rules,
+    .erapex-export-rules {
+        min-width: 44px;
+        padding: 8px;
+        width: auto;
+    }
+    
+    .erapex-rules-actions .button-text {
+        display: none;
+    }
+    
+    /* Marketing banner extra small */
+    .erapex-pro-marketing .feature-preview,
+    .erapex-pro-marketing .offer-section {
+        padding: 10px !important;
+    }
+    
+    .erapex-pro-marketing .pain-card,
+    .erapex-pro-marketing .fix-card {
+        padding: 8px !important;
+    }
+    
+    .erapex-pro-marketing .price {
+        font-size: 20px !important;
+    }
+    
+    .erapex-pro-marketing .demo-preview {
+        padding: 8px !important;
+    }
+    
+    /* Status card extra small */
+    .erapex-status-card {
+        padding: 12px;
+    }
+    
+    .erapex-status-card .status-icon {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+    
+    .erapex-status-card h2 {
+        font-size: 18px;
+    }
+    
+    .erapex-status-card p {
+        font-size: 12px;
+    }
+    
+    .erapex-status-card .feature-badge {
+        padding: 3px 6px;
+        font-size: 9px;
+    }
+    
+    /* Rule counter extra small */
+    .erapex-rule-counter .counter-badge {
+        padding: 2px 4px;
+        font-size: 10px;
+    }
+    
+    .erapex-rule-counter .counter-stats,
+    .erapex-rule-counter .counter-text {
+        white-space: normal;
+    }
+}
+
+/* ==========================================================================
+   29. Print Styles
+   ========================================================================== */
+
+@media print {
+    .erapex-bulk-actions,
+    .erapex-rules-actions,
+    .erapex-action-button,
+    .erapex-upgrade-cta,
+    .erapex-pro-marketing,
+    .erapex-status-card .button,
+    .erapex-plan-footer .button,
+    .erapex-faq-cta .button {
+        display: none !important;
+    }
+    
+    .erapex-rules-table-wrapper {
+        border: none !important;
+        overflow: visible !important;
+    }
+    
+    .erapex-status-card,
+    .erapex-plan-card,
+    .erapex-faq-section {
+        border: 1px solid #ddd;
+        break-inside: avoid;
+    }
+}
+
+/* ==========================================================================
+   30. Additional Utility Classes
+   ========================================================================== */
+
+.erapex-counter-info {
+    cursor: pointer;
+}
+
+.erapex-roi-calculator-spacing {
+    margin-top: 20px;
+}
+
+.erapex-roi-total-row {
+    border-top: 2px solid #2271b1;
+}
+
+.erapex-roi-savings {
+    color: #46b450;
+}
+
+.erapex-counter-upgrade .dashicons {
+    font-size: 12px;
+    width: 12px;
+    height: 12px;
+    line-height: 1;
+}
+
+.erapex-bulk-result-note {
+    margin: 8px 0 0 26px;
+    font-size: 12px;
+}
+
+/* ==========================================================================
+   31. Data Consent Settings
+   ========================================================================== */
+.erapex-usage-card {
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 12px;
+    padding: 20px 25px;
+    margin: 20px 0 30px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.erapex-usage-title {
+    margin: 0 0 20px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.erapex-usage-field {
+    margin: 0 0 6px;
+}
+
+.erapex-usage-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #1d2327;
+    line-height: 1.5;
+}
+
+.erapex-usage-checkbox input[type="checkbox"] {
+    flex-shrink: 0;
+    margin-top: 2px;
+    width: 18px;
+    height: 18px;
+}
+
+.erapex-usage-hint {
+    margin: 4px 0 0 35px;
+    font-size: 13px;
+    color: #8c8f94;
+}
+
+.erapex-usage-hint a {
+    color: #8c8f94;
+    text-decoration: none;
+}
+
+.erapex-usage-hint a:hover {
+    color: #2271b1;
+    text-decoration: underline;
+}
+
+.erapex-usage-actions {
+    margin-top: 20px;
+}
+
+.erapex-usage-saved {
+    color: #46b450;
+    font-size: 12px;
+    margin-left: 8px;
+}
+
+/* Radio button reset */
+.erapex-usage-checkbox input[type="checkbox"] {
+    -webkit-appearance: checkbox !important;
+    appearance: checkbox !important;
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    margin: 0 6px 0 0 !important;
+    padding: 0 !important;
+    border: 1px solid #8c8f94 !important;
+    border-radius: 2px !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    outline: none !important;
+    flex-shrink: 0;
+}
+
+.erapex-usage-checkbox input[type="checkbox"]:checked {
+    border-color: #2271b1 !important;
+    background: #2271b1 !important;
+}
+
+.erapex-usage-checkbox input[type="checkbox"]:checked::before {
+    content: '\2713' !important;
+    color: #fff !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+}
+
+@media screen and (max-width: 600px) {
+    .erapex-usage-checkbox {
+        font-size: 13px;
+    }
+}

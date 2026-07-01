@@ -1,0 +1,1560 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Erapex Shipping\n"
+"Report-Msgid-Bugs-To: https://erapex.com/support/\n"
+"Language-Team: Erapex <contact@erapex.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"POT-Creation-Date: 2026-04-03 00:00:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: Erapex Shipping\n"
+
+#: erapex-shipping.php
+msgid "Erapex Shipping Error:"
+msgstr ""
+
+#: erapex-shipping.php
+msgid "Erapex Shipping requires PHP version %1$s or higher. Your current PHP version is %2$s."
+msgstr ""
+
+#: erapex-shipping.php
+msgid "Erapex Shipping Activation Error"
+msgstr ""
+
+#: erapex-shipping.php
+msgid "Erapex Shipping requires PHP version %s or higher."
+msgstr ""
+
+#: erapex-shipping.php
+msgid "Current PHP version"
+msgstr ""
+
+#: erapex-shipping.php
+msgid "Required PHP version"
+msgstr ""
+
+#: erapex-shipping.php
+msgid "Return to Plugins"
+msgstr ""
+
+#: erapex-shipping.php
+msgid "Erapex Shipping requires <a href=\"%s\" target=\"_blank\">WooCommerce</a> to be installed and activated. The plugin has been deactivated."
+msgstr ""
+
+#: erapex-shipping.php
+msgid "Shipping Zones"
+msgstr ""
+
+#: erapex-shipping.php
+msgid "Support"
+msgstr ""
+
+#: erapex-shipping.php class-erapex-shipping.php
+msgid "Erapex Shipping"
+msgstr ""
+
+#: erapex-shipping.php
+msgid "You are using the Free version. Unlock Pro features with a license key."
+msgstr ""
+
+#: erapex-shipping.php
+msgid "Security check failed."
+msgstr ""
+
+#: erapex-shipping.php
+msgid "Insufficient permissions."
+msgstr ""
+
+#: erapex-shipping.php
+msgid "Invalid notice ID."
+msgstr ""
+
+#: erapex-shipping.php
+msgid "An error occurred: "
+msgstr ""
+
+#: includes/class-erapex-shipping-calculator.php
+msgid "No matching shipping rules found for these parameters."
+msgstr ""
+
+#: includes/class-erapex-shipping-calculator.php
+msgid "Matched rule: %1$s - Shipping cost: %2$s"
+msgstr ""
+
+#: includes/class-erapex-shipping-calculator.php
+msgid "Shipping"
+msgstr ""
+
+#: includes/class-erapex-shipping-calculator.php includes/class-erapex-shipping-conflict.php
+msgid "Rule %d"
+msgstr ""
+
+#: includes/class-erapex-shipping-conflict.php
+msgid "Conflicts with \"%s\""
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Auto-disabled (conflict)"
+msgstr ""
+
+#: includes/class-erapex-shipping-logger.php
+msgid "Erapex Shipping: Failed to create log directory: "
+msgstr ""
+
+#: includes/class-erapex-shipping-logger.php
+msgid "Erapex Shipping: Log directory is not writable: "
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Select countries"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "No shipping rules defined."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Add First Rule"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Add Rule"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Rule Name"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Internal rule name for reference"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Destination"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Country restriction for this rule. Choose "Any Country" or select specific countries."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Any Country"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Specific Countries"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Shipping Class"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Filter by product shipping class. "All Shipping Classes" applies only to products that have a shipping class assigned. "No Shipping Class" applies only to products without a shipping class."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "All Shipping Classes"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "No Shipping Class"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Weight"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Weight range. From (inclusive) to To (exclusive). Leave To empty = unlimited."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Order Value"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Order value range. From (inclusive) to To (exclusive). Leave To empty = unlimited."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Cost"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Flat Rate: Fixed shipping cost, Rate Per %1$s: Cost per unit, Base + First %2$s + Additional/%3$s: Base cost for first weight + additional per unit beyond first weight"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Flat Rate"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Rate Per %s"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Base + For First Weight + Additional Per %s"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Actions"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Enable/disable or delete individual rules."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Remove rule"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Toggle status"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Please fix the errors in shipping rules before saving."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Please enter a valid number ≥ %s"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Maximum must be greater than minimum"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "From (incl)"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "To (excl)"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Minimum weight (inclusive)"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Maximum weight (exclusive)"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Minimum order value (inclusive)"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Maximum order value (exclusive)"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Base"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Base rate for first weight"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "First weight"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "First weight covered by base cost"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Additional cost per unit"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Additional cost per unit beyond first weight"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Rule name is required for rule #%d"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Invalid weight from value for rule #%d"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Invalid weight range for rule #%d"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Invalid value from for rule #%d"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Invalid value range for rule #%d"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Invalid flat cost for rule #%d"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Invalid cost per weight for rule #%d"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Invalid base cost for rule #%d"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Invalid base weight units for rule #%d"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Invalid additional cost for rule #%d"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Validation Errors"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Rule"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Are you sure you want to delete %s?"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "this rule"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Check & Save Changes"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Validation successful."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Validation failed."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Too many rules to import. Maximum allowed is %d."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Invalid import data format."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Invalid import data: rules array missing."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "No rule data provided."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "JSON"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "File Format"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Import Mode:"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "JSON files must have .json extension."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "to"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Export"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Import"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Enable"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Disable"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Delete"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Enter percentage number"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Enter value"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Enter amount"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Find text..."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Replace with..."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Prefix text..."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Suffix text..."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "New text..."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Weight From (incl)"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Weight To (excl)"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Order Value From (incl)"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Order Value To (excl)"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Increase by %d%%"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Decrease by %d%%"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Increase by %s"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Decrease by %s"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Set to %s"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Multiply by %s"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Divide by %s"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Search & Replace"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Add Prefix"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Add Suffix"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Set Text"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "The file type \"%1$s\" may not be a valid %2$s file. Continue anyway?"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "The import file was created with a different plugin version. Continue anyway?"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "File is too large. Maximum size is 2MB."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "File is empty."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Select Field to Edit"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Select Edit Operation"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Preview & Apply Changes"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Cost Fields"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Weight & Value Fields"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Other Fields"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Percentage Adjustment"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Set Specific Value"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Fixed Amount Adjustment"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Multiply/Divide"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Text Operations"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Increase by %"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Decrease by %"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Increase by fixed amount"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Decrease by fixed amount"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Multiply by"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Divide by"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Set Specific Text"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Please select a field to edit."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Please select an edit operation."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Percentage must be between 0-1000%."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Value must be positive."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Please enter a value."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Please enter a valid number."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Please enter text."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Current"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "New"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Changes Applied Successfully"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Undo Successful"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Redo Successful"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Next"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Back"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Preview & Apply"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Apply Changes"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Undo"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Redo"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "No rules selected for editing."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Set Destination"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Destination Type"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Select destination type"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Note: Hold Ctrl/Cmd to select multiple, Shift to select range."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Specific Shipping Classes"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Create rules for individual shipping classes"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Please select a shipping class."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Please enter a license key."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Activating..."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Activate License"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Deactivating..."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Deactivate"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Checking..."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Check Status"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Pro Features You're Missing"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "The Pain"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "The Fix"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Manually editing 50+ shipping rules takes 4 hours"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Bulk edit all rules in 2 minutes"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Wrong shipping charges = lost customers"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Auto-detect all conflicts & simulartor test first"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "See it in action:"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Bulk edit: 4 hours → 2 minutes"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Test before launch → Zero risk"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Detect all rule conflicts"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Save 10+ Hours"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "month"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "hours"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "What's your time worth?"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Time saved/month:"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Your hourly rate:"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Monthly value:"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "No risk. 14-day money-back. Cancel anytime.
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Secure payment"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Auto-updates"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Priority support"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Compare Free vs Pro"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Upgrade to access"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-method.php
+msgid "Erapex Shipping"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-method.php
+msgid "Smart shipping rules for WooCommerce. Configure flexible shipping rates based on various conditions."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-method.php
+msgid "Method Title"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-method.php
+msgid "This controls the title which the user sees during checkout."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-method.php
+msgid "Tax Status"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-method.php
+msgid "Set whether shipping costs should be taxable."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-method.php
+msgid "Taxable"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-method.php
+msgid "None"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Erapex Shipping Free"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Bulk Edit"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Full Shipping Class"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Shipping Simulator"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "CSV Import/Export"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Compare Plans"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Choose What's Right for Your Business"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Free"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Perfect for Getting Started"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "US$0"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "forever free"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Current Plan"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Powerful and easy to use shipping rules"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Weight-based Rules"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Charge by weight, not guesswork"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Value-based Rules"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Free shipping at the right threshold"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Country-based Rules"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Target specific countries"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Three Pricing Models"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Flat, per weight, or base + extra"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Basic Shipping Class Support"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "All classes or no class options"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "JSON Import/Export"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Backup & restore in seconds"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Bulk Actions"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Enable/disable/delete multiple rules"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Unlimited Sites"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Free to use on as many websites as you want"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Community Support"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Documentation & forums"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Cover 90% of scenarios"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Perfect for small stores"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Core features fully included"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "No crippling or hidden fees"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "One-click backup & restore"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Your Current Plan"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Pro"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "For Growing Stores That Need Efficiency"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "US$79"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "per year"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Precise and efficient shipping cost engineering"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Save 10+ hours/month"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Bulk edit 50 rules in 2 minutes"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Prevent costly mistakes"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "One incorrect shipping charge = $20+"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Test before launch"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Protect your profit margins"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Everything in Free"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "All Free features included"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Detects conflicts in classes, dimensions & extended conditions"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Bulk Edit Rules"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Save 10+ hours/month • 4 hours → 2 minutes"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Destination Bulk Edit"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Update countries for multiple rules at once"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Full Shipping Class Support"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Heavy, fragile, oversized — all supported"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Edit rules in Excel, deploy in seconds"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Duplicate Rules"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Copy existing rules in one click"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Test before launch • Avoid $20+ mistakes"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Test before launch • Avoid $20+ mistakes"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Dimensional Weight Calculation"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Charge by volumetric weight"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Extended Conditions"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Dimensional weight, DIM factor settings, and more"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Bulk Edit Extended Conditions"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Add conditions to multiple rules at once"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Priority Email Support"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "24-48 hour response time"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Unlimited Shipping Rules"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Create as many rules as you need"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Automatic Updates"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Always get the latest features"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Priority Support"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "24-48h fast email response"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "💰 How Pro Pays For Itself"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Time saved per month:"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "10+ hours"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "(≈ $300 value)"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Prevented shipping errors:"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "~$20 per incident"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "(pays for itself in 1 incident)"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Increased conversion:"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "5-15%"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "(accurate shipping = happier customers)"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Upgrade to Pro Now"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "14-day money-back guarantee"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Enterprise"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "For Multi-warehouse, Agencies & Developers"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "US$199"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Multi-store shipping management platform"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Multi-warehouse ready"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Different rules per warehouse location"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Agency license"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Manage 5 client sites with one license"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Save up to 60%"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Vs per-site licensing from competitors"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Everything in Pro"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "All Pro features included"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Dedicated Slack Support"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Direct channel to our technical team"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "24-Hour Priority Response"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Guaranteed response within 24 hours"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "📦 Perfect for:"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Multi-warehouse"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Different shipping rules per warehouse location, centralized management."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Agencies"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "One license covers all client sites. Make money vs per-site licensing."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Developers"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Slack support when you need help."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Enterprise"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Multiple brands, multiple sites, one simple license."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "💰 See How Much You Save"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Sites you manage:"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Pro cost (per site):"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Total if buying Pro:"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Enterprise cost:"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Your annual savings:"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Enterprise pays for itself with just 3 sites!"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Learn More"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Pro & Enterprise include"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Free updates, secure license management, and the ability to deactivate/reactivate on different sites."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "❓ Frequently Asked Questions"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "What shipping class options are in the Free version?"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "The Free version includes full support for all shipping classes! You can create rules for 'All Shipping Classes', 'No Shipping Class', or any specific shipping class like Heavy, Fragile, etc. No restrictions."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "What happens when I upgrade to Pro?"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Your existing rules remain intact. Simply purchase a license, enter the key, and click "Activate". The Pro version adds new features like bulk edit and shipping simulator, but preserves all your current configurations. No reconfiguration needed!"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Can I bulk edit destination settings?"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Yes! Pro users can bulk edit destination settings, changing multiple rules from \"Any Country\" to specific countries (or vice versa) in one click, and add/remove countries from multiple rules simultaneously."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Do I need to reconfigure my rules after upgrading?"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "No! The Pro version is 100% backward compatible. It reads the same rule data and adds new features on top. Upgrade takes 2 minutes (enter license key → activate), and you're done."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Can I try Pro before buying?"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Yes! We offer a 14-day money-back guarantee. Purchase Pro, test all features for 14 days, and if you're not satisfied, contact us for a full refund. No questions asked."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "How do I create shipping rules?"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Go to WooCommerce → Settings → Shipping → Shipping Zones. Add or edit a zone and select \"Erapex Shipping\" as shipping method. You'll see the rules table where you can add and configure rules. Each rule can have its own conditions for weight, value, destination, and shipping class."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "What payment methods do you accept?"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "We accept all major credit cards (Visa, MasterCard, American Express), Stripe Link, GooglePay, ApplePay, and bank transfers. All payments are processed securely through Stripe."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Can I use my license on multiple sites?"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Pro licenses are for a single site. Enterprise licenses include multi-site support. You can deactivate a license on one site and activate it on another at any time through your account dashboard."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "What if I need help setting up?"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Free users can access our documentation and community forum. Pro and Enterprise users get priority email support with 24-48 hour response time. Enterprise users also get dedicated slack support."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "How do updates work?"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "With an active Pro or Enterprise license, you receive automatic updates directly in your WordPress admin. No need to manually download new versions. Free version updates are available through WordPress.org."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Still have questions?"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Contact Support"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Help Us Improve"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Yes, I'd like to help make it better"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Your privacy matters. No personal data is collected. Only anonymous data shared. Learn more"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Save"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Saving..."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Ready to Supercharge Your Shipping?"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Join thousands of stores using Erapex Shipping Pro"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php
+msgid "Buy Now"
+msgstr ""
+
+#: uninstall.php
+msgid "Erapex Shipping Uninstall: "
+msgstr ""
+
+#: uninstall.php
+msgid "Removed log directory: "
+msgstr ""
+
+#: erapex-shipping.php (plugin description)
+msgid "Smart shipping rules for WooCommerce. Auto-detect conflicts for 100% accurate calculations. Powerful and easy to use."
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php (top status card)
+msgid "🚀 Upgrade to Pro: Save 10+ hours/month • Test before launch • Calculate 100% accurate shipping"
+msgstr ""
+
+#: includes/free/class-erapex-shipping.ph (global notice)
+msgid "🚀 Upgrade to Pro: Save 10+ hours/month • Test before launch • Calculate 100% accurate shipping"
+msgstr ""
+
+#: includes/free/class-erapex-shipping.php (plugin row link)
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: includes/free/class-erapex-shipping.php (plugin meta link)
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php (demo list)
+msgid "Bulk copy rules in one click"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php (demo list)
+msgid "CSV import/export (Excel ready)"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php (demo list)
+msgid "Volumetric weight & extended conditions"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php (free version license)
+msgid "Unlimited Sites"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php (free version license desc)
+msgid "Free to use on as many websites as you want"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php (basic conflict detection)
+msgid "Basic Conflict Safety"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php (basic conflict detection desc)
+msgid "Detects weight, value, class & country overlaps"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php (advanced conflict detection)
+msgid "Advanced Conflict Safety"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php (advanced conflict detection desc)
+msgid "Detects conflicts in classes, dimensions & extended conditions"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php (responsive design)
+msgid "Fully Responsive Design"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php (responsive design desc)
+msgid "Works perfectly on desktop, tablet, and mobile"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php (no coding required)
+msgid "No Coding Required"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php (no coding required desc)
+msgid "Intuitive point-and-click interface"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php (enterprise features)
+msgid "Single Site License"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php (enterprise features)
+msgid "Use on one website, transfer anytime"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php (enterprise features)
+msgid "5 Site License"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php (enterprise features)
+msgid "One license covers 5 websites"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php (enterprise features)
+msgid "Bulk Pricing"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-settings.php (enterprise features)
+msgid "Buy more, save more, make more"
+msgstr ""
