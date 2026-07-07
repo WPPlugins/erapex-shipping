@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Erapex Shipping
  * Description: Smart shipping rules for WooCommerce. Create weight-based, value-based, and table rate shipping with automatic conflict detection.
- * Version: 2.0.0
+ * Version: 2.0.1
  * Author: Erapex.com
  * Author URI: https://erapex.com
  * Text Domain: erapex-shipping
@@ -24,14 +24,14 @@ if (!defined('ABSPATH')) {
 }
 
 // Prevent older versions from loading
-if (defined('ERAPEX_SHIPPING_VERSION') && version_compare(ERAPEX_SHIPPING_VERSION, '2.0.0', '>=')) {
+if (defined('ERAPEX_SHIPPING_VERSION') && version_compare(ERAPEX_SHIPPING_VERSION, '2.0.1', '>=')) {
     return;
 }
 
 /**
  * Core Plugin Constants
  */
-define('ERAPEX_SHIPPING_VERSION', '2.0.0');
+define('ERAPEX_SHIPPING_VERSION', '2.0.1');
 define('ERAPEX_SHIPPING_PLUGIN_FILE', __FILE__);
 define('ERAPEX_SHIPPING_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('ERAPEX_SHIPPING_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -98,7 +98,7 @@ if (!defined('ERAPEX_SHIPPING_LOG_ERRORS_ONLY')) {
  * Email Configuration
  */
 if ( ! defined( 'ERAPEX_SHIPPING_HOME_URL' ) ) {
-    define( 'ERAPEX_SHIPPING_HOME_URL', 'https://erapex.com' );
+    define( 'ERAPEX_SHIPPING_HOME_URL', 'https://www.erapex.com' );
 }
 
 if (!defined('ERAPEX_SHIPPING_SUPPORT_URL')) {
@@ -488,28 +488,56 @@ function erapex_shipping_migrate_rules_to_add_id() {
 }
 
 /**
- * Plugin upgrade handler.
- * Ensures all existing rules have a unique _id field.
+ * Register upgrade handler to run after plugin update.
+ * Priority 10 ensures it runs after other updates but before output.
  */
 add_action( 'upgrader_process_complete', 'erapex_shipping_handle_upgrade', 10, 2 );
 
+/**
+ * Handle plugin upgrade process.
+ *
+ * Ensures all existing rules have a unique _id field after plugin update.
+ * Only runs when the plugin itself is being updated.
+ *
+ * @since 2.0.0
+ * @param WP_Upgrader $upgrader WP_Upgrader instance.
+ * @param array       $options  Upgrade options array.
+ * @return void
+ */
 function erapex_shipping_handle_upgrade( $upgrader, $options ) {
-    // Only run on plugin updates
-    if ( $options['action'] !== 'update' || $options['type'] !== 'plugin' ) {
+    // Validate options structure
+    if ( ! is_array( $options ) ) {
         return;
     }
 
+    // Only handle plugin updates
+    if ( ! isset( $options['action'] ) || $options['action'] !== 'update' ) {
+        return;
+    }
+
+    if ( ! isset( $options['type'] ) || $options['type'] !== 'plugin' ) {
+        return;
+    }
+
+    // Safely get plugins list
+    $plugins = isset( $options['plugins'] ) ? $options['plugins'] : array();
+    if ( ! is_array( $plugins ) || empty( $plugins ) ) {
+        return;
+    }
+
+    // Check if this plugin is being updated
     $basename = plugin_basename( ERAPEX_SHIPPING_PLUGIN_FILE );
-    if ( ! in_array( $basename, $options['plugins'], true ) ) {
+    if ( ! in_array( $basename, $plugins, true ) ) {
         return;
     }
 
     // Check if upgrade is needed
     $old_version = get_option( 'erapex_shipping_version', '0.0.0' );
-    if ( version_compare( $old_version, '2.0.0', '>=' ) ) {
+    if ( version_compare( $old_version, ERAPEX_SHIPPING_VERSION, '>=' ) ) {
         return;
     }
 
+    // Run migration
     erapex_shipping_migrate_rules_to_add_id();
     update_option( 'erapex_shipping_version', ERAPEX_SHIPPING_VERSION );
 }
@@ -620,10 +648,10 @@ function erapex_shipping_send_usage_data( $event = 'ping' ) {
     $url = trailingslashit( ERAPEX_SHIPPING_HOME_URL ) . 'updates/api/usage.php';
     
     wp_remote_post( $url, array(
-        'timeout'   => 0.01,
+        'timeout'   => 2,
         'blocking'  => false,
         'sslverify' => true,
-        'body'      => $data,
+        'body'      => json_encode($data),
     ) );
 }
 
@@ -650,21 +678,53 @@ function erapex_shipping_send_usage_on_activation() {
 }
 
 /**
- * Usage data on plugin update.
+ * Register usage data sender to run after plugin update.
+ * Priority 10 ensures it runs alongside the upgrade handler.
  */
 add_action( 'upgrader_process_complete', 'erapex_shipping_send_usage_on_update', 10, 2 );
 
+/**
+ * Send usage data after plugin update.
+ *
+ * Only sends if user has opted in to anonymous usage tracking.
+ *
+ * @since 2.0.0
+ * @param WP_Upgrader $upgrader WP_Upgrader instance.
+ * @param array       $options  Upgrade options array.
+ * @return void
+ */
 function erapex_shipping_send_usage_on_update( $upgrader, $options ) {
-    if ( 'update' !== $options['action'] || 'plugin' !== $options['type'] ) {
+    // Validate options structure
+    if ( ! is_array( $options ) ) {
         return;
     }
-    
+
+    // Only handle plugin updates
+    if ( ! isset( $options['action'] ) || $options['action'] !== 'update' ) {
+        return;
+    }
+
+    if ( ! isset( $options['type'] ) || $options['type'] !== 'plugin' ) {
+        return;
+    }
+
+    // Safely get plugins list
+    $plugins = isset( $options['plugins'] ) ? $options['plugins'] : array();
+    if ( ! is_array( $plugins ) || empty( $plugins ) ) {
+        return;
+    }
+
+    // Check if this plugin is being updated
     $basename = plugin_basename( ERAPEX_SHIPPING_PLUGIN_FILE );
-    if ( ! in_array( $basename, $options['plugins'], true ) ) {
+    if ( ! in_array( $basename, $plugins, true ) ) {
         return;
     }
-    
-    erapex_shipping_send_usage_data( 'update' );
+
+    // Only send if user has opted in
+    $enabled = get_option( 'erapex_shipping_usage_enabled', 0 );
+    if ( $enabled ) {
+        erapex_shipping_send_usage_data( 'update' );
+    }
 }
 
 /**

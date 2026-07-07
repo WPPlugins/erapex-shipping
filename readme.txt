@@ -8,7 +8,7 @@ Tested up to: 7.0
 WC requires at least: 5.0
 WC tested up to: 10.9
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,10 +133,13 @@ Yes. Visit [erapex.com/pricing](https://erapex.com/pricing) for more information
 
 == Changelog ==
 
+= 2.0.1 – 2026-07-07 =
+* Fix: PHP error during plugin upgrade (in_array() type error)
+
 = 2.0.0 – 2026-07-01 =
 * Major architectural overhaul: Rule ID system, smart rule merging, and auto-disable for conflicts when add-ons are deactivated
 * Improved conflict detection with disabled rule bypass and `_auto_disabled` flag
-* Unified `enabled` field to boolean format for better data consistency
+* Unified `enabled` field to string format for better data consistency
 * Added extension hooks for third-party integrations
 * Removed Import/Export from bulk action dropdown
 * Tested with WooCommerce 10.9
