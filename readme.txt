@@ -4,15 +4,15 @@ Contributors: erapex
 Tags: WooCommerce shipping, shipping rules, weight shipping, value shipping, Table rate shipping
 Requires Plugins: WooCommerce
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.1
 WC requires at least: 5.0
-WC tested up to: 10.9
+WC tested up to: 11.2
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Smart shipping rules for WooCommerce. Create weight-based, value-based, and table rate shipping with automatic conflict detection.
+Create weight-based, value-based, and table rate shipping with smart conflict detection for WooCommerce.
 
 == Description ==
 
@@ -132,6 +132,9 @@ The plugin includes built-in conflict detection that warns you when rules overla
 Yes. Visit [erapex.com/pricing](https://erapex.com/pricing) for more information.
 
 == Changelog ==
+
+= 2.1.0 – 2026-10-14 =
+* Tested with WordPress 7.1 and WooCommerce 11.2
 
 = 2.0.1 – 2026-07-07 =
 * Fix: PHP error during plugin upgrade (in_array() type error)

@@ -1,16 +1,16 @@
 <?php
 /**
  * Plugin Name: Erapex Shipping
- * Description: Smart shipping rules for WooCommerce. Create weight-based, value-based, and table rate shipping with automatic conflict detection.
- * Version: 2.0.1
+ * Description: Create weight-based, value-based, and table rate shipping with smart conflict detection for WooCommerce.
+ * Version: 2.1.0
  * Author: Erapex.com
  * Author URI: https://erapex.com
  * Text Domain: erapex-shipping
  * Domain Path: /languages
  * Requires at least: 5.0
- * Tested up to: 7.0
+ * Tested up to: 7.1
  * WC requires at least: 5.0
- * WC tested up to: 10.9
+ * WC tested up to: 11.2
  * Requires PHP: 7.4
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -24,14 +24,14 @@ if (!defined('ABSPATH')) {
 }
 
 // Prevent older versions from loading
-if (defined('ERAPEX_SHIPPING_VERSION') && version_compare(ERAPEX_SHIPPING_VERSION, '2.0.1', '>=')) {
+if (defined('ERAPEX_SHIPPING_VERSION') && version_compare(ERAPEX_SHIPPING_VERSION, '2.1.0', '>=')) {
     return;
 }
 
 /**
  * Core Plugin Constants
  */
-define('ERAPEX_SHIPPING_VERSION', '2.0.1');
+define('ERAPEX_SHIPPING_VERSION', '2.1.0');
 define('ERAPEX_SHIPPING_PLUGIN_FILE', __FILE__);
 define('ERAPEX_SHIPPING_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('ERAPEX_SHIPPING_PLUGIN_URL', plugin_dir_url(__FILE__));
