@@ -2722,3 +2722,216 @@
         font-size: 13px;
     }
 }
+
+/* ==========================================================================
+   32. Bottom Toolbar - Pagination
+   ========================================================================== */
+
+/* Bottom toolbar: single row, no extra top border (table wrapper already has margin-bottom) */
+.erapex-rules-bottom-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 0;
+    padding: 0;
+    border-top: none; 
+}
+
+/* Left side: action buttons (reuse existing .erapex-rules-actions style, only reset margin) */
+.erapex-rules-bottom-toolbar .erapex-rules-actions {
+    margin-top: 0; 
+    flex: 1 1 auto;
+    min-width: 200px;
+}
+
+/* Right side: pagination */
+.erapex-pagination-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin-left: auto;
+}
+
+.erapex-pagination-info {
+    font-size: 13px;
+    color: #646970;
+    white-space: nowrap;
+}
+
+.erapex-pagination-links {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+/* Pagination links: unified with .button style */
+.erapex-page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    font-size: 13px;
+    font-family: inherit;
+    color: #2271b1;
+    background: #fff;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.erapex-page-link:hover {
+    background: #f0f0f1;
+    border-color: #8c8f94;
+    color: #135e96;
+}
+
+.erapex-page-link.current {
+    background: #2271b1;
+    border-color: #2271b1;
+    color: #fff;
+    cursor: default;
+    pointer-events: none;
+}
+
+.erapex-pagination-ellipsis {
+    padding: 0 4px;
+    color: #646970;
+    font-size: 13px;
+}
+
+/* Per-page dropdown: reuse .erapex-rule-select style, only override width */
+.erapex-rules-bottom-toolbar .erapex-per-page-select {
+    width: 60px !important;
+    min-width: 50px !important;
+    max-width: 60px !important;
+    height: 32px !important;
+    font-size: 13px !important;
+    padding: 0 8px !important;
+}
+
+/* Save feedback container (own line) */
+#erapex-save-feedback {
+    margin-top: 12px;
+    clear: both;
+    width: 100%;
+}
+
+#erapex-save-feedback .erapex-save-success,
+#erapex-save-feedback .erapex-save-errors,
+#erapex-save-feedback .erapex-save-loading {
+    margin: 0 !important;
+}
+
+/* Responsive */
+@media screen and (max-width: 782px) {
+    .erapex-rules-bottom-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .erapex-pagination-wrapper {
+        justify-content: center;
+        margin-left: 0;
+        padding-top: 10px;
+        border-top: 1px solid #f0f0f1;
+    }
+
+    .erapex-pagination-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* Pagination loading state - responsive */
+.erapex-pagination-loading {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 4px;
+    padding: 12px 20px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.erapex-pagination-loading .spinner {
+    float: none;
+    margin: 0;
+    visibility: visible;
+    flex-shrink: 0;
+}
+
+.erapex-pagination-loading-text {
+    color: #1d2327;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Tablet */
+@media screen and (max-width: 782px) {
+    .erapex-pagination-loading {
+        padding: 10px 16px;
+        gap: 8px;
+    }
+
+    .erapex-pagination-loading-text {
+        font-size: 14px;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 480px) {
+    .erapex-pagination-loading {
+        flex-direction: column;
+        gap: 6px;
+        padding: 13px 16px;
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .erapex-pagination-loading-text {
+        font-size: 12px;
+        text-align: center;
+        white-space: normal;
+    }
+}
+
+/* ==========================================================================
+   33. Bulk Actions Toolbar - Scope isolation (fix width regression)
+   ========================================================================== */
+
+/* Only scope the bulk dropdown to its container */
+.erapex-bulk-toolbar .erapex-bulk-action-select {
+    width: 200px;
+    max-width: 200px;
+}
+
+/* Apply button: restore natural width */
+.erapex-bulk-toolbar .erapex-apply-bulk-action {
+    width: auto;
+    min-width: 80px;
+}
+
+/* Mobile: keep original responsive behavior */
+@media screen and (max-width: 782px) {
+    .erapex-bulk-toolbar .erapex-bulk-action-select {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .erapex-bulk-toolbar .erapex-apply-bulk-action {
+        width: 100%;
+        min-width: 0;
+    }
+}

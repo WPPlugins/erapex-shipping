@@ -6,9 +6,9 @@ Requires Plugins: WooCommerce
 Requires at least: 5.0
 Tested up to: 7.1
 WC requires at least: 5.0
-WC tested up to: 11.2
+WC tested up to: 11.3
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -132,6 +132,15 @@ The plugin includes built-in conflict detection that warns you when rules overla
 Yes. Visit [erapex.com/pricing](https://erapex.com/pricing) for more information.
 
 == Changelog ==
+= 2.2.0 – 2026-11-17 =
+* Added: Pagination support for rules table (10/25/50/100 rules per page)
+* Added: "Unsaved changes" warning when switching pages with pending edits
+* Added: Per-page selector with tooltip
+* Fixed: Duplicate _id in imported rules now auto-regenerated
+* Fixed: Rule names could duplicate across pages when adding new rules
+* Improved: Export now exports all rules from full data, not just current page
+* Improved: getNextRuleNumber() and autoFillEmptyTitles() read from full data
+* Tested with WooCommerce 11.3
 
 = 2.1.0 – 2026-10-14 =
 * Tested with WordPress 7.1 and WooCommerce 11.2

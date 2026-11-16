@@ -26,6 +26,12 @@
             this.fixInputHeights();
             this.updateRulesJson();
             this.autoFillEmptyTitles();
+            // After init normalization, sync snapshot to current state
+            // This prevents false "unsaved changes" prompts on first page load.
+            var $snapshot = $('#erapex-saved-rules-data');
+            if ($snapshot.length) {
+                $snapshot.val($('#shipping_rules_data').val());
+            }
         },
         
         debouncedUpdate: function() {
@@ -278,6 +284,7 @@
                                 'data-enabled="' + (isEnabled ? '1' : '0') + '">' +
                             '<span class="dashicons ' + statusIcon + '"></span>' +
                         '</button>' +
+                        '<input type="hidden" class="erapex-rule-id" name="erapex_rules[' + index + '][_id]" value="' + (ruleData._id || '') + '">' +
                         '<input type="hidden" ' +
                        'class="erapex-rule-enabled" ' +
                        'value="' + (isEnabled ? '1' : '0') + '">' +
@@ -345,35 +352,76 @@
         
         getNextRuleNumber: function() {
             var maxNumber = 0;
-            
-            $('.erapex-rule-name').each(function() {
-                var currentName = $(this).val();
-                var match = currentName.match(/Rule\s+(\d+)/i) || 
-                           currentName.match(new RegExp(erapex_shipping_params.i18n.shipping_rule + '\\s+(\\d+)', 'i'));
-                
-                if (match && match[1]) {
-                    var num = parseInt(match[1]);
-                    if (num > maxNumber) {
-                        maxNumber = num;
+
+            // Read from full data first
+            try {
+                var rulesData = $('#shipping_rules_data').val();
+                if (rulesData) {
+                    var data = JSON.parse(rulesData);
+                    if (data.rules && Array.isArray(data.rules)) {
+                        data.rules.forEach(function(rule) {
+                            if (rule.title) {
+                                var match = rule.title.match(/Rule\s+(\d+)/i) ||
+                                           rule.title.match(new RegExp(erapex_shipping_params.i18n.shipping_rule + '\\s+(\\d+)', 'i'));
+                                if (match && match[1]) {
+                                    var num = parseInt(match[1]);
+                                    if (num > maxNumber) maxNumber = num;
+                                }
+                            }
+                        });
                     }
                 }
+            } catch (e) {}
+
+            // Fallback: scan current page DOM
+            $('.erapex-rule-name').each(function() {
+                var currentName = $(this).val();
+                var match = currentName.match(/Rule\s+(\d+)/i) ||
+                           currentName.match(new RegExp(erapex_shipping_params.i18n.shipping_rule + '\\s+(\\d+)', 'i'));
+                if (match && match[1]) {
+                    var num = parseInt(match[1]);
+                    if (num > maxNumber) maxNumber = num;
+                }
             });
-            
+
             return maxNumber + 1;
         },
         
         autoFillEmptyTitles: function() {
             var ruleCounter = 1;
-            
+
+            // Read max rule number from full data first
+            try {
+                var rulesData = $('#shipping_rules_data').val();
+                if (rulesData) {
+                    var data = JSON.parse(rulesData);
+                    if (data.rules && Array.isArray(data.rules)) {
+                        data.rules.forEach(function(rule) {
+                            if (rule.title) {
+                                var match = rule.title.match(/Rule\s+(\d+)/i) ||
+                                           rule.title.match(new RegExp(erapex_shipping_params.i18n.shipping_rule + '\\s+(\\d+)', 'i'));
+                                if (match && match[1]) {
+                                    var num = parseInt(match[1]);
+                                    if (num >= ruleCounter) {
+                                        ruleCounter = num + 1;
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }
+            } catch (e) {}
+
+            // Fill empty titles in current page DOM
             $('.erapex-rule-name').each(function() {
                 var $input = $(this);
                 var currentValue = $input.val().trim();
-                
+
                 if (!currentValue) {
                     $input.val(erapex_shipping_params.i18n.shipping_rule + ' ' + ruleCounter);
                     ruleCounter++;
                 } else {
-                    var match = currentValue.match(/Rule\s+(\d+)/i) || 
+                    var match = currentValue.match(/Rule\s+(\d+)/i) ||
                                currentValue.match(new RegExp(erapex_shipping_params.i18n.shipping_rule + '\\s+(\\d+)', 'i'));
                     if (match && match[1]) {
                         var num = parseInt(match[1]);
@@ -496,96 +544,132 @@
                 });
         },
         
-        updateRulesJson: function() {
-            var rules = [];
+        /**
+         * Update the hidden shipping_rules_data field.
+         *
+         * @param {boolean} replaceAll  If true, DOM rows become the complete set
+         *                              (unmatched rules are removed). Used by import-replace.
+         * @return {Object}
+         */
+        updateRulesJson: function(replaceAll) {
             var hasErrors = false;
-            
+            var fullData = { version: erapex_shipping_params.version, rules: [] };
+
+            // When replaceAll is true, start from empty instead of existing data
+            if (!replaceAll) {
+                try {
+                    var raw = $('#shipping_rules_data').val();
+                    if (raw) {
+                        var parsed = JSON.parse(raw);
+                        if (parsed && Array.isArray(parsed.rules)) {
+                            fullData = parsed;
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            // Build _id index
+            var indexById = {};
+            fullData.rules.forEach(function(rule, idx) {
+                if (rule._id) {
+                    indexById[rule._id] = idx;
+                }
+            });
+
             $('.erapex-rule-row').each(function() {
                 var $row = $(this);
-                var ruleIndex = $row.data('index');
-                
+        
+                var index = parseInt($row.data('index'));
+                if (isNaN(index) || index < 0) return;
+
+                // Validation (same as before)
                 var $weightFrom = $row.find('.erapex-weight-from');
-                var $weightTo = $row.find('.erapex-weight-to');
-                var $valueFrom = $row.find('.erapex-value-from');
-                var $valueTo = $row.find('.erapex-value-to');
-                
-                var validWeightFrom = ErapexShipping.Validation.validateNumberInput($weightFrom, 0, false);
-                var validWeightTo = ErapexShipping.Validation.validateNumberInput($weightTo, 0, true);
+                var $weightTo   = $row.find('.erapex-weight-to');
+                var $valueFrom  = $row.find('.erapex-value-from');
+                var $valueTo    = $row.find('.erapex-value-to');
+
+                var validWeightFrom  = ErapexShipping.Validation.validateNumberInput($weightFrom, 0, false);
+                var validWeightTo    = ErapexShipping.Validation.validateNumberInput($weightTo, 0, true);
                 var validWeightRange = ErapexShipping.Validation.validateRange($weightFrom, $weightTo, true);
-                
-                var validValueFrom = ErapexShipping.Validation.validateNumberInput($valueFrom, 0, false);
-                var validValueTo = ErapexShipping.Validation.validateNumberInput($valueTo, 0, true);
-                var validValueRange = ErapexShipping.Validation.validateRange($valueFrom, $valueTo, true);
-                
+                var validValueFrom   = ErapexShipping.Validation.validateNumberInput($valueFrom, 0, false);
+                var validValueTo     = ErapexShipping.Validation.validateNumberInput($valueTo, 0, true);
+                var validValueRange  = ErapexShipping.Validation.validateRange($valueFrom, $valueTo, true);
+
                 var costType = $row.find('.erapex-cost-type').val();
                 var validCost = true;
-                
                 if (costType === 'flat') {
                     validCost = ErapexShipping.Validation.validateNumberInput($row.find('.erapex-flat-cost'), 0, false);
                 } else if (costType === 'per_weight_unit') {
                     validCost = ErapexShipping.Validation.validateNumberInput($row.find('.erapex-cost-per-weight'), 0, false);
                 } else if (costType === 'base_plus_per_weight') {
-                    validCost = ErapexShipping.Validation.validateNumberInput($row.find('.erapex-base-cost'), 0, false) && 
-                               ErapexShipping.Validation.validateNumberInput($row.find('.erapex-base-weight-units'), 0, false) && 
-                               ErapexShipping.Validation.validateNumberInput($row.find('.erapex-additional-per-weight'), 0, false);
+                    validCost = ErapexShipping.Validation.validateNumberInput($row.find('.erapex-base-cost'), 0, false) &&
+                                ErapexShipping.Validation.validateNumberInput($row.find('.erapex-base-weight-units'), 0, false) &&
+                                ErapexShipping.Validation.validateNumberInput($row.find('.erapex-additional-per-weight'), 0, false);
                 }
-                
-                if (!validWeightFrom || !validWeightTo || !validWeightRange || 
+
+                if (!validWeightFrom || !validWeightTo || !validWeightRange ||
                     !validValueFrom || !validValueTo || !validValueRange || !validCost) {
                     hasErrors = true;
                     return;
                 }
-                
+
                 var rule = {
                     title: $row.find('.erapex-rule-name').val() || '',
                     destination: $row.find('.erapex-destination-select').val(),
-                    countries: $row.find('.erapex-destination-select').val() === 'specific' ? 
-                              $row.find('.erapex-countries-select').val() || [] : [],
+                    countries: $row.find('.erapex-destination-select').val() === 'specific'
+                        ? ($row.find('.erapex-countries-select').val() || []) : [],
                     shipping_class: $row.find('.erapex-shipping-class-select').val() || '',
                     weight_from: parseFloat($row.find('.erapex-weight-from').val()) || 0,
                     weight_to: $row.find('.erapex-weight-to').val() || '',
                     value_from: parseFloat($row.find('.erapex-value-from').val()) || 0,
                     value_to: $row.find('.erapex-value-to').val() || '',
-                    cost_type: $row.find('.erapex-cost-type').val(),
-                    flat_cost: $row.find('.erapex-cost-type').val() === 'flat' ? 
-                              parseFloat($row.find('.erapex-flat-cost').val()) || 0 : 0,
-                    cost_per_weight: $row.find('.erapex-cost-type').val() === 'per_weight_unit' ? 
-                                parseFloat($row.find('.erapex-cost-per-weight').val()) || 0 : 0,
-                    base_cost: $row.find('.erapex-cost-type').val() === 'base_plus_per_weight' ? 
-                              parseFloat($row.find('.erapex-base-cost').val()) || 0 : 0,
-                    base_weight_units: $row.find('.erapex-cost-type').val() === 'base_plus_per_weight' ? 
-                                     parseFloat($row.find('.erapex-base-weight-units').val()) || 0 : 0,
-                    additional_per_weight: $row.find('.erapex-cost-type').val() === 'base_plus_per_weight' ? 
-                                     parseFloat($row.find('.erapex-additional-per-weight').val()) || 0 : 0,
+                    cost_type: costType,
+                    flat_cost: costType === 'flat' ? (parseFloat($row.find('.erapex-flat-cost').val()) || 0) : 0,
+                    cost_per_weight: costType === 'per_weight_unit' ? (parseFloat($row.find('.erapex-cost-per-weight').val()) || 0) : 0,
+                    base_cost: costType === 'base_plus_per_weight' ? (parseFloat($row.find('.erapex-base-cost').val()) || 0) : 0,
+                    base_weight_units: costType === 'base_plus_per_weight' ? (parseFloat($row.find('.erapex-base-weight-units').val()) || 0) : 0,
+                    additional_per_weight: costType === 'base_plus_per_weight' ? (parseFloat($row.find('.erapex-additional-per-weight').val()) || 0) : 0,
                     enabled: $row.find('.erapex-rule-enabled').val()
                 };
-        
-                // Preserve _id if it exists (for compatibility)
-                var $idHidden = $('#_id_' + ruleIndex);
-                if ($idHidden.length && $idHidden.val()) {
-                    rule._id = $idHidden.val();
+
+            //Read or generate _id for the row
+            var $idInput = $row.find('.erapex-rule-id');
+            var ruleId = $idInput.length ? $idInput.val() : '';
+
+            // If no _id, generate one and write it back to the row
+            // This prevents duplicate pushes on repeated updateRulesJson() calls.
+            if (!ruleId) {
+                ruleId = 'erapex_tmp_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                if ($idInput.length) {
+                    $idInput.val(ruleId);
+                } else {
+                    $row.find('.erapex-actions-container').append(
+                        '<input type="hidden" class="erapex-rule-id" value="' + ruleId + '">'
+                    );
                 }
-                       
-                // Preserve _auto_disabled
-                var $autoDisabled = $row.find('.erapex-rule-auto-disabled');
-                if ($autoDisabled.length && $autoDisabled.val() === '1') {
-                    rule._auto_disabled = '1';
-                }
-        
-                rules.push(rule);
-            });
-            
-            var dataToSave = {
-                version: erapex_shipping_params.version, 
-                rules: rules
-            };
-            
-            $('#shipping_rules_data').val(JSON.stringify(dataToSave));
-            
-            $(document).trigger('erapex_rules_updated');
-            
-            return { rules: rules, hasErrors: hasErrors };
-        },
+            }
+
+            rule._id = ruleId;
+
+            var $autoDisabled = $row.find('.erapex-rule-auto-disabled');
+           if ($autoDisabled.length && $autoDisabled.val() === '1') {
+                rule._auto_disabled = '1';
+            }
+
+            // Update by _id (now always available)
+            if (indexById[ruleId] !== undefined) {
+                fullData.rules[indexById[ruleId]] = rule;
+            } else {
+                indexById[ruleId] = fullData.rules.length;
+                fullData.rules.push(rule);
+            }
+        });
+
+        $('#shipping_rules_data').val(JSON.stringify(fullData));
+        $(document).trigger('erapex_rules_updated');
+
+        return { rules: fullData.rules, hasErrors: hasErrors };
+    },
         
         initializeSelect2: function() {
             if ($.fn.selectWoo) {
@@ -615,14 +699,10 @@
         },
         
         reindexRows: function() {
-            $('.erapex-rule-row').each(function(index) {
-                $(this).attr('data-index', index);
-                $(this).find('.erapex-rule-checkbox').val(index);
-                $(this).find('.erapex-rule-name').trigger('change');
-            });
-            
-            $(document).trigger('erapex_rules_reindexed');
-        }
+       // No-op after pagination: data-index must stay as full array index.
+       // Reindexing would break the mapping between DOM and fullRules.
+       $(document).trigger('erapex_rules_reindexed');
+      },
     };
     
     // =====================================================================
@@ -842,21 +922,42 @@
                 e.preventDefault();
                 var $row = $(this).closest('tr');
                 var ruleName = $row.find('.erapex-rule-name').val() || erapex_shipping_params.i18n.this_rule;
-                
+                var ruleId = $row.find('.erapex-rule-id').val();
+
                 var confirmMessage = erapex_shipping_params.i18n.confirm_delete_rule;
                 if (confirmMessage && confirmMessage.indexOf('%s') !== -1) {
                     confirmMessage = confirmMessage.replace('%s', ruleName);
                 } else {
                     confirmMessage = 'Are you sure you want to delete "' + ruleName + '"?';
                 }
-                
+
                 if (confirm(confirmMessage)) {
-                    $row.remove();
-                    self.reindexRows();
-                    if (ErapexShipping.Admin) {
-                        ErapexShipping.Admin.updateRulesJson();
+                    var fullData = JSON.parse($('#shipping_rules_data').val() || '{"rules":[]}');
+                    var fullRules = fullData.rules || [];
+
+                    // Remove by _id
+                    if (ruleId) {
+                        fullRules = fullRules.filter(function(rule) {
+                            return rule._id !== ruleId;
+                        });
                     }
-        
+
+                    fullData.rules = fullRules;
+                    $('#shipping_rules_data').val(JSON.stringify(fullData));
+
+                    var newTotal = fullRules.length;
+                    $('#erapex-total-rules').val(newTotal);
+
+                    if (ErapexShipping.Pagination) {
+                        ErapexShipping.Pagination.totalRules = newTotal;
+                        ErapexShipping.Pagination.totalPages = Math.ceil(newTotal / ErapexShipping.Pagination.perPage) || 1;
+                        ErapexShipping.Pagination.updatePaginationInfo();
+                        ErapexShipping.Pagination.renderPaginationLinks();
+                    }
+
+                    $row.remove();
+                    //Do NOT call reindexRows()
+
                     if ($('.erapex-rule-row').length === 0 && ErapexShipping.Admin) {
                         ErapexShipping.Admin.showNoRulesMessage();
                     }
@@ -937,23 +1038,50 @@
         },
         
         deleteSelectedRules: function(ruleIndexes) {
-            if (!confirm(erapex_shipping_params.i18n.confirm_delete_selected || 'Are you sure you want to delete selected rules?')) {
-                return;
-            }
-            
-            ruleIndexes.sort(function(a, b) { return b - a; });
-            
+            if (!confirm(erapex_shipping_params.i18n.confirm_delete_selected)) return;
+
+            var fullData = JSON.parse($('#shipping_rules_data').val() || '{"rules":[]}');
+            var fullRules = fullData.rules || [];
+
+            // Collect _ids of rows to delete (read from row's own hidden field)
+            var idsToDelete = [];
+            ruleIndexes.forEach(function(index) {
+                var $row = $('.erapex-rule-row[data-index="' + index + '"]');
+                var $idInput = $row.find('.erapex-rule-id');
+                if ($idInput.length && $idInput.val()) {
+                    idsToDelete.push($idInput.val());
+                }
+            });
+
+            // Remove from fullRules by _id, not by index
+            fullRules = fullRules.filter(function(rule) {
+                return !rule._id || idsToDelete.indexOf(rule._id) === -1;
+            });
+
+            fullData.rules = fullRules;
+            $('#shipping_rules_data').val(JSON.stringify(fullData));
+
+            // Remove DOM rows
             ruleIndexes.forEach(function(index) {
                 $('.erapex-rule-row[data-index="' + index + '"]').remove();
             });
-            
-            this.reindexRows();
-            if (ErapexShipping.Admin) {
-                ErapexShipping.Admin.updateRulesJson();
+
+            // Do NOT call reindexRows() — keep original data-index values
+            // Reindexing would break the mapping between DOM index and fullRules index.
+
+            var totalRules = fullRules.length;
+            $('#erapex-total-rules').val(totalRules);
+
+            if (ErapexShipping.Pagination) {
+                ErapexShipping.Pagination.totalRules = totalRules;
+                ErapexShipping.Pagination.totalPages = Math.ceil(totalRules / ErapexShipping.Pagination.perPage) || 1;
+                ErapexShipping.Pagination.updatePaginationInfo();
+                ErapexShipping.Pagination.renderPaginationLinks();
             }
+
             this.clearSelection();
-            
-            if ($('.erapex-rule-row').length === 0 && ErapexShipping.Admin) {
+
+            if ($('.erapex-rule-row').length === 0) {
                 ErapexShipping.Admin.showNoRulesMessage();
             }
         },
@@ -1153,11 +1281,254 @@
     
     })(jQuery);
     
+    /**
+     * Pagination module for rules table.
+     *
+     * Only controls DOM rendering. Data is always full in #shipping_rules_data.
+     */
+    ErapexShipping.Pagination = {
+        currentPage: 1,
+        perPage: 10,
+        totalRules: 0,
+        totalPages: 0,
+        initialized: false,
+        loading: false,
+
+        init: function() {
+            if (this.initialized) return;
+            this.initialized = true;
+
+            this.totalRules  = parseInt($('#erapex-total-rules').val()) || 0;
+            this.perPage     = parseInt($('#erapex-per-page').val()) || 10;
+            this.currentPage = parseInt($('#erapex-current-page').val()) || 1;
+            this.totalPages  = Math.ceil(this.totalRules / this.perPage) || 1;
+
+            this.bindEvents();
+            this.updatePaginationInfo();
+            this.updatePaginationVisibility();
+        },
+
+    bindEvents: function() {
+        var self = this;
+
+        // Page link clicks
+        $(document).on('click', '.erapex-page-link', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var page = parseInt($(this).data('page'));
+            if (!page || page === self.currentPage || self.loading) return;
+            self.goToPage(page);
+        });
+
+        // Per page change - always reload page 1
+        $(document).on('change', '.erapex-per-page-select', function() {
+            var $select = $(this);
+            var perPage = parseInt($select.val());
+            if (!perPage || self.loading) return;
+            if (perPage === self.perPage) return;
+
+            // Confirm before discarding unsaved changes
+            if (!self.confirmNavigation()) {
+            $select.val(self.perPage); // restore previous selection
+                return;
+            }
+
+            self.perPage = perPage;
+
+            // Update URL immediately
+            var url = new URL(window.location.href);
+            url.searchParams.set('erapex_page', 1);
+            url.searchParams.set('erapex_per_page', perPage);
+            window.history.pushState({}, '', url);
+
+            $('#erapex-per-page').val(perPage);
+            self.currentPage = 1;
+            self.loadPage(1);
+        });
+    },
+    
+    /**
+     * Check if the current data differs from the last saved snapshot.
+     *
+     * @return {boolean}
+     */
+    hasUnsavedChanges: function() {
+        var current = $('#shipping_rules_data').val() || '';
+        var saved   = $('#erapex-saved-rules-data').val() || '';
+        return current !== saved;
+    },
+
+    /**
+     * Ask the user to confirm before discarding unsaved changes.
+     *
+     * @return {boolean} True if navigation should proceed.
+     */
+    confirmNavigation: function() {
+        if (!this.hasUnsavedChanges()) {
+            return true;
+        }
+        return confirm(
+            erapex_shipping_params.i18n.unsaved_changes_warning ||
+            'You have unsaved changes. Switching pages will discard them. Continue?'
+        );
+    },
+
+    goToPage: function(page, force) {
+        if (page < 1 || page > this.totalPages) return;
+        if (!force && page === this.currentPage) return;
+        if (this.loading) return;
+
+        // Confirm before discarding unsaved changes
+        if (!this.confirmNavigation()) {
+            return;
+        }
+
+        this.currentPage = page;
+
+        var url = new URL(window.location.href);
+        url.searchParams.set('erapex_page', page);
+        url.searchParams.set('erapex_per_page', this.perPage);
+        window.history.pushState({}, '', url);
+
+        $('#erapex-current-page').val(page);
+        $('#erapex-per-page').val(this.perPage);
+
+        this.loadPage(page);
+    },
+
+    loadPage: function(page) {
+        if (this.loading) return;
+        this.loading = true;
+
+        var self = this;
+        var instanceId = $('#erapex-instance-id').val() || 0;
+
+        // Show loading state with icon + text
+        $('#erapex-rules-body').html(
+            '<tr><td colspan="8" style="text-align:center;padding:40px;">' +
+            '<div class="erapex-pagination-loading">' +
+            '<span class="spinner is-active"></span>' +
+            '<span class="erapex-pagination-loading-text">' +
+            (erapex_shipping_params.i18n.loading_rules || 'Loading rules... please wait.') +
+            '</span>' +
+            '</div>' +
+            '</td></tr>'
+        );
+
+        $.ajax({
+            url: erapex_shipping_params.ajax_url,
+            type: 'POST',
+            data: {
+                action: 'erapex_shipping_load_rules_page',
+                nonce: erapex_shipping_params.nonce,
+                instance_id: instanceId,
+                page: page,
+                per_page: this.perPage
+            },
+            timeout: 30000,
+            success: function(response) {
+                self.loading = false;
+                if (response.success) {
+                    // Reset full data and snapshot from server
+                    // This discards any unsaved changes and prevents "ghost edits"
+                    if (response.data.full_rules_data) {
+                        $('#shipping_rules_data').val(response.data.full_rules_data);
+                        $('#erapex-saved-rules-data').val(response.data.full_rules_data);
+                    }
+    
+                    $('#erapex-rules-body').html(response.data.html);
+                    self.totalRules  = response.data.total_rules;
+                    self.totalPages  = response.data.total_pages;
+                    self.currentPage = response.data.current_page;
+
+                    $('#erapex-total-rules').val(self.totalRules);
+                    $('#erapex-current-page').val(self.currentPage);
+                    $('#erapex-per-page').val(self.perPage);
+
+                    self.updatePaginationInfo();
+                    self.renderPaginationLinks();
+                    self.updatePaginationVisibility();
+
+                    if (ErapexShipping.Admin) {
+                        ErapexShipping.Admin.initializeExistingRows();
+                    }
+                    if (ErapexShipping.BulkActions) {
+                        ErapexShipping.BulkActions.updateSelectedCount();
+                        ErapexShipping.BulkActions.updateBulkToolbar();
+                    }
+                }
+            },
+            error: function(xhr, status, error) {
+                self.loading = false;
+                $('#erapex-rules-body').html(
+                    '<tr><td colspan="8" style="text-align:center;padding:40px;color:#dc3232;">' +
+                    'Failed to load page. Please refresh.' +
+                    '</td></tr>'
+                );
+            }
+        });
+    },
+
+    updatePaginationInfo: function() {
+        var $info = $('.erapex-pagination-info');
+        if (!$info.length) return;
+
+        if (this.totalRules > this.perPage) {
+            var start = (this.currentPage - 1) * this.perPage + 1;
+            var end   = Math.min(this.currentPage * this.perPage, this.totalRules);
+            $info.text(start + '–' + end + ' of ' + this.totalRules);
+        } else {
+            $info.text('Total: ' + this.totalRules + ' rules');
+        }
+    },
+
+    renderPaginationLinks: function() {
+        var $container = $('.erapex-pagination-links');
+        if (!$container.length) return;
+
+        if (this.totalPages <= 1) {
+            $container.empty();
+            return;
+        }
+
+        var html = '';
+        var current = this.currentPage;
+        var total = this.totalPages;
+        var startPage = Math.max(1, current - 2);
+        var endPage = Math.min(total, current + 2);
+
+        if (current > 1) {
+            html += '<a href="#" class="erapex-page-link" data-page="' + (current - 1) + '">&lsaquo;</a>';
+        }
+        if (startPage > 1) {
+            html += '<a href="#" class="erapex-page-link" data-page="1">1</a>';
+            if (startPage > 2) html += '<span class="erapex-pagination-ellipsis">&hellip;</span>';
+        }
+        for (var i = startPage; i <= endPage; i++) {
+            html += '<a href="#" class="erapex-page-link' + (i === current ? ' current' : '') + '" data-page="' + i + '">' + i + '</a>';
+        }
+        if (endPage < total) {
+            if (endPage < total - 1) html += '<span class="erapex-pagination-ellipsis">&hellip;</span>';
+            html += '<a href="#" class="erapex-page-link" data-page="' + total + '">' + total + '</a>';
+        }
+        if (current < total) {
+            html += '<a href="#" class="erapex-page-link" data-page="' + (current + 1) + '">&rsaquo;</a>';
+        }
+
+        $container.html(html);
+    },
+
+    updatePaginationVisibility: function() {
+        $('.erapex-pagination-wrapper').show();
+    }
+};
+    
     // Initialize on document ready
     $(document).ready(function() {
         setTimeout(function() {
             if (ErapexShipping.Admin) ErapexShipping.Admin.init();
             if (ErapexShipping.BulkActions) ErapexShipping.BulkActions.init();
+            if (ErapexShipping.Pagination) ErapexShipping.Pagination.init();
         }, 200);
     });
     

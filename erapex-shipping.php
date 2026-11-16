@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Erapex Shipping
  * Description: Create weight-based, value-based, and table rate shipping with smart conflict detection for WooCommerce.
- * Version: 2.1.0
+ * Version: 2.2.0
  * Author: Erapex.com
  * Author URI: https://erapex.com
  * Text Domain: erapex-shipping
@@ -10,7 +10,7 @@
  * Requires at least: 5.0
  * Tested up to: 7.1
  * WC requires at least: 5.0
- * WC tested up to: 11.2
+ * WC tested up to: 11.3
  * Requires PHP: 7.4
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -24,14 +24,14 @@ if (!defined('ABSPATH')) {
 }
 
 // Prevent older versions from loading
-if (defined('ERAPEX_SHIPPING_VERSION') && version_compare(ERAPEX_SHIPPING_VERSION, '2.1.0', '>=')) {
+if (defined('ERAPEX_SHIPPING_VERSION') && version_compare(ERAPEX_SHIPPING_VERSION, '2.2.0', '>=')) {
     return;
 }
 
 /**
  * Core Plugin Constants
  */
-define('ERAPEX_SHIPPING_VERSION', '2.1.0');
+define('ERAPEX_SHIPPING_VERSION', '2.2.0');
 define('ERAPEX_SHIPPING_PLUGIN_FILE', __FILE__);
 define('ERAPEX_SHIPPING_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('ERAPEX_SHIPPING_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -173,14 +173,14 @@ register_activation_hook(__FILE__, 'erapex_shipping_check_php_version_on_activat
 function erapex_shipping_check_php_version_on_activation() {
     if (!erapex_shipping_check_php_version(false)) {
         $required_version = '7.4';
-        
+
         // translators: %s: Required PHP version
         $message_template = esc_html__('Erapex Shipping requires PHP version %s or higher.', 'erapex-shipping');
         $formatted_message = sprintf( $message_template, esc_html( $required_version ) );
-        
+
         // Escape the formatted message for safe output
         $escaped_message = esc_html( $formatted_message );
-        
+
         // Build the HTML message with all content properly escaped
         $error_title = esc_html__('Erapex Shipping Activation Error', 'erapex-shipping');
         $current_version_label = esc_html__('Current PHP version', 'erapex-shipping');
@@ -189,7 +189,7 @@ function erapex_shipping_check_php_version_on_activation() {
         $required_version_value = esc_html($required_version);
         $return_url = esc_url(admin_url('plugins.php'));
         $return_text = esc_html__('Return to Plugins', 'erapex-shipping');
-        
+
         $html = '<div style="font-family: -apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif; padding: 20px;">' .
                 '<h2 style="color: #d63638;">' . $error_title . '</h2>' .
                 '<p>' . $escaped_message . '</p>' .
@@ -199,7 +199,7 @@ function erapex_shipping_check_php_version_on_activation() {
                 '</p>' .
                 '<p><a href="' . $return_url . '" class="button">' . $return_text . '</a></p>' .
                 '</div>';
-        
+
         // The HTML content has been fully escaped using esc_html() and esc_url()
         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         wp_die( $html );
@@ -213,14 +213,14 @@ add_action( 'admin_enqueue_scripts', function( $hook ) {
     if ( $hook !== 'woocommerce_page_wc-settings' ) {
         return;
     }
-    
+
     // phpcs:disable WordPress.Security.NonceVerification.Recommended
     $section = isset( $_GET['section'] ) ? sanitize_text_field( wp_unslash( $_GET['section'] ) ) : '';
     $instance_id = isset( $_GET['instance_id'] ) ? intval( $_GET['instance_id'] ) : 0;
     // phpcs:enable
-    
+
     $is_erapex_page = ( $section === 'erapex_shipping_settings' );
-    
+
     if ( ! $is_erapex_page && $instance_id > 0 ) {
        global $wpdb;
        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
@@ -230,7 +230,7 @@ add_action( 'admin_enqueue_scripts', function( $hook ) {
        ) );
        $is_erapex_page = ( $result === 'erapex_shipping' );
     }
-    
+
     if ( $is_erapex_page ) {
         $css = '#mainform p.submit{display:none!important}';
         wp_add_inline_style( 'woocommerce_admin_styles', $css );
@@ -239,13 +239,13 @@ add_action( 'admin_enqueue_scripts', function( $hook ) {
 
 /**
  * Check plugin dependencies on activation
- * 
+ *
  * @since 2.0.0
  * @return void
  */
 function erapex_shipping_check_dependencies_on_activation() {
     $errors = array();
-    
+
     if ( ! class_exists( 'WooCommerce' ) ) {
         $errors[] = __( 'WooCommerce is not active.', 'erapex-shipping' );
     } elseif ( defined( 'WC_VERSION' ) ) {
@@ -259,26 +259,26 @@ function erapex_shipping_check_dependencies_on_activation() {
             );
         }
     }
-    
+
     if ( ! empty( $errors ) ) {
         deactivate_plugins( ERAPEX_SHIPPING_PLUGIN_BASENAME );
-        
+
         // Store errors in transient for display on plugins page
         set_transient(
             'erapex_shipping_activation_error',
             $errors,
             30
         );
-        
+
         // Display error and stop execution
-        $message = '<div class="notice notice-error"><p><strong>' . 
-                   esc_html__( 'Erapex Shipping Activation Error:', 'erapex-shipping' ) . 
+        $message = '<div class="notice notice-error"><p><strong>' .
+                   esc_html__( 'Erapex Shipping Activation Error:', 'erapex-shipping' ) .
                    '</strong></p><ul>';
         foreach ( $errors as $error ) {
             $message .= '<li>' . esc_html( $error ) . '</li>';
         }
         $message .= '</ul></div>';
-        
+
         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         wp_die( $message, __( 'Plugin Activation Error', 'erapex-shipping' ), array( 'back_link' => true ) );
     }
@@ -381,7 +381,7 @@ spl_autoload_register('erapex_shipping_autoloader');
 
 /**
  * Migrate all shipping rules to add _id field.
- * 
+ *
  * Optimized version with better performance and cache management.
  *
  * @since 2.0.0
@@ -456,7 +456,7 @@ function erapex_shipping_migrate_rules_to_add_id() {
     // ================================================================
     // Optimized cache clearing - delete only specific keys
     // ================================================================
-        if ( $migrated_any ) {
+    if ( $migrated_any ) {
         // Clear plugin-specific transients
         $transients = array(
             'erapex_shipping_rules_cache',
@@ -473,7 +473,6 @@ function erapex_shipping_migrate_rules_to_add_id() {
         // Clear only Erapex Shipping cache keys from object cache
         // Do NOT use wp_cache_flush() as it affects all plugins and core
         // ================================================================
-        // Collect cache keys from migrated instances
         if ( ! empty( $cache_keys ) ) {
             foreach ( $cache_keys as $key ) {
                 wp_cache_delete( $key, 'erapex_shipping' );
@@ -482,8 +481,6 @@ function erapex_shipping_migrate_rules_to_add_id() {
 
         // Also delete the generic rules cache key
         wp_cache_delete( 'erapex_rules_cache', 'erapex_shipping' );
-
-        // No need to flush the entire object cache
     }
 }
 
@@ -625,17 +622,20 @@ function erapex_shipping_load_shipping_method() {
 /**
  * Help improvement
  *
+ * Sends anonymous usage data to the Erapex server.
+ *
+ *
  * @since 2.0.0
- * @param string $event Event type: 'activate', 'update', 'ping', or 'opt_in'
+ * @param string $event Event type: 'activate', 'update', 'ping', or 'opt_in'.
  * @return void
  */
 function erapex_shipping_send_usage_data( $event = 'ping' ) {
-    // Check if user has opted in
+    // Check if user has opted in (default: enabled)
     $enabled = get_option( 'erapex_shipping_usage_enabled', 1 );
     if ( ! $enabled ) {
         return;
     }
-    
+
     $data = array(
         'event'   => $event,
         'version' => ERAPEX_SHIPPING_VERSION,
@@ -644,13 +644,16 @@ function erapex_shipping_send_usage_data( $event = 'ping' ) {
         'wp'      => get_bloginfo( 'version' ),
         'wc'      => defined( 'WC_VERSION' ) ? WC_VERSION : '',
     );
-    
+
     $url = trailingslashit( ERAPEX_SHIPPING_HOME_URL ) . 'updates/api/usage.php';
-    
+
     wp_remote_post( $url, array(
-        'timeout'   => 2,
+        'timeout'   => 3,
         'blocking'  => false,
         'sslverify' => true,
+        'headers'   => array(
+            'Content-Type' => 'application/json',
+        ),
         'body'      => json_encode($data),
     ) );
 }
@@ -686,7 +689,6 @@ add_action( 'upgrader_process_complete', 'erapex_shipping_send_usage_on_update',
 /**
  * Send usage data after plugin update.
  *
- * Only sends if user has opted in to anonymous usage tracking.
  *
  * @since 2.0.0
  * @param WP_Upgrader $upgrader WP_Upgrader instance.
@@ -720,17 +722,36 @@ function erapex_shipping_send_usage_on_update( $upgrader, $options ) {
         return;
     }
 
-    // Only send if user has opted in
-    $enabled = get_option( 'erapex_shipping_usage_enabled', 0 );
+    // Only send if user has opted in (default: enabled)
+    $enabled = get_option( 'erapex_shipping_usage_enabled', 1 );
     if ( $enabled ) {
         erapex_shipping_send_usage_data( 'update' );
     }
 }
 
 /**
- * Daily heartbeat
+ * Daily heartbeat.
+ *
+ * Only registers the listener. Scheduling is handled by
+ * erapex_shipping_ensure_cron_scheduled() and erapex_shipping_activation().
  */
 add_action( 'erapex_shipping_daily_cleanup', 'erapex_shipping_send_usage_data' );
+
+/**
+ * Ensure the daily cleanup cron event is scheduled.
+ *
+ * Runs on `init` so existing installs (activated before the fix) also
+ * get the cron event scheduled.
+ *
+ * @since 2.0.0
+ * @return void
+ */
+add_action( 'init', 'erapex_shipping_ensure_cron_scheduled' );
+function erapex_shipping_ensure_cron_scheduled() {
+    if ( ! wp_next_scheduled( 'erapex_shipping_daily_cleanup' ) ) {
+        wp_schedule_event( time(), 'daily', 'erapex_shipping_daily_cleanup' );
+    }
+}
 
 /**
  * Activation hook
@@ -739,7 +760,8 @@ register_activation_hook(__FILE__, 'erapex_shipping_activation');
 
 /**
  * Plugin activation handler
- * 
+ *
+ *
  * @since 2.0.0
  * @return void
  */
@@ -777,12 +799,17 @@ function erapex_shipping_activation() {
         set_transient( 'erapex_activation_nonce', wp_create_nonce( 'erapex_check_dependencies' ), HOUR_IN_SECONDS );
     }
 
+    // Schedule the daily cleanup cron event
+    if ( ! wp_next_scheduled( 'erapex_shipping_daily_cleanup' ) ) {
+        wp_schedule_event( time(), 'daily', 'erapex_shipping_daily_cleanup' );
+    }
+
     flush_rewrite_rules();
 }
 
 /**
  * Plugin upgrade routine
- * 
+ *
  * @since 2.0.0
  * @param string $from_version Version upgrading from.
  * @param string $to_version   Version upgrading to.
@@ -793,7 +820,7 @@ function erapex_shipping_upgrade( $from_version, $to_version ) {
     if ( version_compare( $from_version, '2.0.0', '<' ) ) {
         erapex_shipping_migrate_rules_to_add_id();
     }
-    
+
     // Future upgrade routines can be added here
     do_action( 'erapex_shipping_upgraded', $from_version, $to_version );
 }
@@ -803,10 +830,17 @@ function erapex_shipping_upgrade( $from_version, $to_version ) {
  */
 register_deactivation_hook(__FILE__, 'erapex_shipping_deactivation');
 
+/**
+ * Plugin deactivation handler.
+ *
+ * Cleans up the scheduled cron event. Does NOT send any usage data.
+ *
+ * @return void
+ */
 function erapex_shipping_deactivation() {
-    $timestamp = wp_next_scheduled('erapex_shipping_daily_cleanup');
-    if ($timestamp) {
-        wp_unschedule_event($timestamp, 'erapex_shipping_daily_cleanup');
+    $timestamp = wp_next_scheduled( 'erapex_shipping_daily_cleanup' );
+    if ( $timestamp ) {
+        wp_unschedule_event( $timestamp, 'erapex_shipping_daily_cleanup' );
     }
 
     flush_rewrite_rules();

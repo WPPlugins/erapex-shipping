@@ -431,426 +431,199 @@ class Erapex_Shipping_Admin {
             'secure_payment'                => __( 'Secure payment', 'erapex-shipping' ),
             'auto_updates'                  => __( 'Auto-updates', 'erapex-shipping' ),
             'priority_support'              => __( 'Priority support', 'erapex-shipping' ),
-        );
-    }
-
-    /**
-     * Generate shipping rules table HTML
-     *
-     * @param ERAPEX_Shipping_Method $shipping_method Shipping method instance.
-     * @return string HTML table
-     */
-    public static function generate_rules_table( $shipping_method ) {
-        // Security check
-        if ( empty( $shipping_method->instance_id ) && isset( $_GET['instance_id'] ) ) {
-            // phpcs:disable WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-            $nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
-            // phpcs:enable
-            if ( ! wp_verify_nonce( $nonce, 'erapex_shipping_edit' ) ) {
-                wp_die( esc_html__( 'Security check failed', 'erapex-shipping' ) );
+            
+            'unsaved_changes_warning'       => esc_html__( 'You have unsaved changes. Switching pages will discard them. Continue?', 'erapex-shipping' ),
+            'loading_rules'                 => esc_html__( 'Loading rules... please wait.', 'erapex-shipping' ),
+                );
             }
 
-            // phpcs:disable WordPress.Security.NonceVerification.Recommended
-            $shipping_method->instance_id = absint( $_GET['instance_id'] );
-            // phpcs:enable
+    /**
+     * Generate shipping rules table HTML with pagination support.
+     *
+     * @param ERAPEX_Shipping_Method $shipping_method Shipping method instance.
+     * @param int                    $current_page    Current page number (1-based).
+     * @param int                    $per_page        Rules per page.
+     * @return string HTML table
+     */
+    public static function generate_rules_table( $shipping_method, $current_page = 1, $per_page = 10 ) {
+    // Security check
+    if ( empty( $shipping_method->instance_id ) && isset( $_GET['instance_id'] ) ) {
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        $nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
+        // phpcs:enable
+        if ( ! wp_verify_nonce( $nonce, 'erapex_shipping_edit' ) ) {
+            wp_die( esc_html__( 'Security check failed', 'erapex-shipping' ) );
         }
 
-        // Get display settings
-        $weight_unit     = get_option( 'woocommerce_weight_unit', 'kg' );
-        $currency_symbol = function_exists( 'get_woocommerce_currency_symbol' )
-            ? get_woocommerce_currency_symbol()
-            : '$';
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended
+        $shipping_method->instance_id = absint( $_GET['instance_id'] );
+        // phpcs:enable
+    }
 
-        $countries = array();
-        if ( WC()->countries ) {
-            $countries = WC()->countries->get_countries();
-        }
+    // Get display settings
+    $weight_unit     = get_option( 'woocommerce_weight_unit', 'kg' );
+    $currency_symbol = function_exists( 'get_woocommerce_currency_symbol' )
+        ? get_woocommerce_currency_symbol()
+        : '$';
 
-        // Get shipping classes
-        $shipping_classes = get_terms( array(
-            'taxonomy'   => 'product_shipping_class',
-            'hide_empty' => false,
-            'orderby'    => 'name',
-        ) );
+    $countries = array();
+    if ( WC()->countries ) {
+        $countries = WC()->countries->get_countries();
+    }
 
-        ob_start();
+    // Get shipping classes
+    $shipping_classes = get_terms( array(
+        'taxonomy'   => 'product_shipping_class',
+        'hide_empty' => false,
+        'orderby'    => 'name',
+    ) );
 
-        // Marketing banner
-        $admin = new self();
-        $marketing_html = $admin->maybe_add_rules_page_marketing( $shipping_method );
+    // Validate pagination parameters
+    $per_page     = min( 100, max( 1, intval( $per_page ) ) );
+    $current_page = max( 1, intval( $current_page ) );
 
-        if ( ! empty( $marketing_html ) ) {
-            echo '<div class="erapex-marketing-banner" style="margin-bottom: 20px;">' . wp_kses_post( $marketing_html ) . '</div>';
-        }
+    // Ensure rules are loaded
+    if ( method_exists( $shipping_method, 'load_rules' ) ) {
+        $shipping_method->load_rules();
+    }
 
-        ?>
-        <tr valign="top">
-            <th scope="row" class="titledesc">
-                <div class="erapex-rule-header">
-                    <span><?php esc_html_e( 'Shipping Rules', 'erapex-shipping' ); ?></span>
-                </div>
-            </th>
-            <td class="forminp">
+    $all_rules   = $shipping_method->rules;
+    $total_rules = count( $all_rules );
+    $total_pages = max( 1, ceil( $total_rules / $per_page ) );
 
-                <!-- Add security nonce field -->
-                <?php wp_nonce_field( 'erapex_shipping_save_rules', 'erapex_shipping_nonce' ); ?>
+    if ( $current_page > $total_pages ) {
+        $current_page = $total_pages;
+    }
 
-                <!-- Bulk Actions Toolbar -->
-                <div class="erapex-bulk-actions" style="background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 4px; padding: 12px 15px; margin-bottom: 15px;">
-                    <div class="erapex-bulk-toolbar" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-                        <span class="erapex-selected-count">
-                            <span style="color: #646970; font-style: italic;"><?php esc_html_e( 'Select rules to enable bulk actions', 'erapex-shipping' ); ?></span>
-                        </span>
-                        <div class="erapex-quick-actions">
-                            <button type="button" class="button button-small erapex-quick-select-all" title="<?php esc_attr_e( 'Select all rules', 'erapex-shipping' ); ?>"><?php esc_html_e( 'Select All', 'erapex-shipping' ); ?></button>
-                            <button type="button" class="button button-small erapex-deselect-all" title="<?php esc_attr_e( 'Deselect all rules', 'erapex-shipping' ); ?>"><?php esc_html_e( 'Deselect All', 'erapex-shipping' ); ?></button>
-                        </div>
-                        <select name="erapex_bulk_action" class="erapex-bulk-action-select" style="width: 200px; max-width: 100%;">
-                            <option value=""><?php esc_html_e( 'Bulk Actions', 'erapex-shipping' ); ?></option>
-                            <option value="enable"><?php esc_html_e( 'Enable', 'erapex-shipping' ); ?></option>
-                            <option value="disable"><?php esc_html_e( 'Disable', 'erapex-shipping' ); ?></option>
-                            <option value="delete"><?php esc_html_e( 'Delete', 'erapex-shipping' ); ?></option>
-                        </select>
-                        <button type="button" class="button erapex-apply-bulk-action"><?php esc_html_e( 'Apply', 'erapex-shipping' ); ?></button>
+    $offset     = ( $current_page - 1 ) * $per_page;
+    $page_rules = array_slice( $all_rules, $offset, $per_page );
+
+    $instance_id = isset( $_GET['instance_id'] ) ? absint( $_GET['instance_id'] ) : $shipping_method->instance_id;
+
+    ob_start();
+
+    // Marketing banner
+    $admin = new self();
+    $marketing_html = $admin->maybe_add_rules_page_marketing( $shipping_method );
+
+    if ( ! empty( $marketing_html ) ) {
+        echo '<div class="erapex-marketing-banner" style="margin-bottom: 20px;">' . wp_kses_post( $marketing_html ) . '</div>';
+    }
+
+    ?>
+    <tr valign="top">
+        <th scope="row" class="titledesc">
+            <div class="erapex-rule-header">
+                <span><?php esc_html_e( 'Shipping Rules', 'erapex-shipping' ); ?></span>
+            </div>
+        </th>
+        <td class="forminp">
+
+            <?php wp_nonce_field( 'erapex_shipping_save_rules', 'erapex_shipping_nonce' ); ?>
+
+            <!-- Hidden fields for pagination -->
+            <input type="hidden" id="erapex-instance-id" value="<?php echo esc_attr( $instance_id ); ?>">
+            <input type="hidden" id="erapex-total-rules" value="<?php echo esc_attr( $total_rules ); ?>">
+            <input type="hidden" id="erapex-current-page" value="<?php echo esc_attr( $current_page ); ?>">
+            <input type="hidden" id="erapex-per-page" value="<?php echo esc_attr( $per_page ); ?>">
+
+            <!-- Bulk Actions Toolbar -->
+            <div class="erapex-bulk-actions" style="background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 4px; padding: 12px 15px; margin-bottom: 15px;">
+                <div class="erapex-bulk-toolbar" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <span class="erapex-selected-count">
+                        <span style="color: #646970; font-style: italic;"><?php esc_html_e( 'Select rules to enable bulk actions', 'erapex-shipping' ); ?></span>
+                    </span>
+                    <div class="erapex-quick-actions">
+                        <button type="button" class="button button-small erapex-quick-select-all" title="<?php esc_attr_e( 'Select all rules on this page', 'erapex-shipping' ); ?>"><?php esc_html_e( 'Select All', 'erapex-shipping' ); ?></button>
+                        <button type="button" class="button button-small erapex-deselect-all" title="<?php esc_attr_e( 'Deselect all rules', 'erapex-shipping' ); ?>"><?php esc_html_e( 'Deselect All', 'erapex-shipping' ); ?></button>
                     </div>
+                    <select name="erapex_bulk_action" class="erapex-bulk-action-select" style="width: 200px; max-width: 100%;">
+                        <option value=""><?php esc_html_e( 'Bulk Actions', 'erapex-shipping' ); ?></option>
+                        <option value="enable"><?php esc_html_e( 'Enable', 'erapex-shipping' ); ?></option>
+                        <option value="disable"><?php esc_html_e( 'Disable', 'erapex-shipping' ); ?></option>
+                        <option value="delete"><?php esc_html_e( 'Delete', 'erapex-shipping' ); ?></option>
+                    </select>
+                    <button type="button" class="button erapex-apply-bulk-action"><?php esc_html_e( 'Apply', 'erapex-shipping' ); ?></button>
                 </div>
+            </div>
 
-                <!-- Rules Table Container -->
-                <div id="erapex-shipping-rules">
-                    <div class="erapex-rules-container">
-                        <div class="erapex-rules-table-wrapper">
-                            <table class="erapex-rules-table" id="erapex-rules-table">
-                                <thead>
-                                    <tr>
-                                        <th class="erapex-col-checkbox"><input type="checkbox" name="erapex_select_all" id="erapex-select-all" title="<?php esc_attr_e( 'Select all rules', 'erapex-shipping' ); ?>"></th>
-                                        <th class="erapex-col-name"><?php esc_html_e( 'Rule Name', 'erapex-shipping' ); ?>
-                                            <span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'Internal name for reference. Auto-generated if left empty.', 'erapex-shipping' ); ?>"></span>
-                                        </th>
-                                        <th class="erapex-col-destination"><?php esc_html_e( 'Destination', 'erapex-shipping' ); ?>
-                                            <span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'Country restriction for this rule. Choose "Any Country" or select specific countries.', 'erapex-shipping' ); ?>"></span>
-                                        </th>
-                                        <th class="erapex-col-class"><?php esc_html_e( 'Shipping Class', 'erapex-shipping' ); ?>
-                                            <span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'Filter by product shipping class. "All Shipping Classes" applies only to products that have a shipping class assigned. "No Shipping Class" applies only to products without a shipping class.', 'erapex-shipping' ); ?>"></span>
-                                        </th>
-                                        <th class="erapex-col-weight">
-                                            <?php
-                                            // translators: %s: Weight unit (e.g., kg, lb)
-                                            $weight_label = sprintf( esc_html__( 'Weight (%s)', 'erapex-shipping' ), esc_html( $weight_unit ) );
-                                            echo esc_html( $weight_label );
-                                            ?>
-                                            <span class="woocommerce-help-tip" data-tip="<?php
-                                                // translators: %s: Weight unit
-                                                $weight_tip_text = esc_attr__( 'Weight range. From (inclusive) to To (exclusive). Leave To empty = unlimited.', 'erapex-shipping' );
-                                                echo esc_attr( $weight_tip_text );
-                                            ?>"></span>
-                                        </th>
-                                        <th class="erapex-col-value">
-                                            <?php
-                                            // translators: %s: Currency symbol
-                                            $value_label = sprintf( esc_html__( 'Order Value (%s)', 'erapex-shipping' ), esc_html( $currency_symbol ) );
-                                            echo esc_html( $value_label );
-                                            ?>
-                                            <span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'Order value range. From (inclusive) to To (exclusive). Leave To empty = unlimited.', 'erapex-shipping' ); ?>"></span>
-                                        </th>
-                                        <!-- Hook for extensions to add extra headers -->
-                                        <?php do_action( 'erapex_shipping_table_extra_headers' ); ?>
-                                        <th class="erapex-col-cost">
-                                            <?php
-                                            // translators: %s: Currency symbol
-                                            $cost_label = sprintf( esc_html__( 'Cost (%s)', 'erapex-shipping' ), esc_html( $currency_symbol ) );
-                                            echo esc_html( $cost_label );
-                                            ?>
-                                            <span class="woocommerce-help-tip" data-tip="<?php
-                                                // translators: 1: Weight unit for rate per unit, 2: Weight unit for base, 3: Weight unit for Additional
-                                                $tip_template = esc_attr__( 'Flat Rate: Fixed shipping cost<br>Rate Per %1$s: Cost per unit<br>Base + First %2$s + Additional/%3$s: Base cost for first weight + additional per unit beyond first weight', 'erapex-shipping' );
-                                                $tip_text = sprintf( $tip_template, $weight_unit, $weight_unit, $weight_unit );
-                                                echo esc_attr( $tip_text );
-                                            ?>"></span>
-                                        </th>
-                                        <th class="erapex-col-actions"><?php esc_html_e( 'Actions', 'erapex-shipping' ); ?>
-                                           <span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'Enable/disable or delete individual rules.', 'erapex-shipping' ); ?>"></span>
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody id="erapex-rules-body">
-                                    <?php if ( empty( $shipping_method->rules ) ) : ?>
-                                        <tr class="erapex-no-rules">
-                                            <td colspan="8">
-                                                <div class="erapex-empty-state">
-                                                    <p style="font-size: 14px;"><?php esc_html_e( 'No shipping rules defined.', 'erapex-shipping' ); ?></p>
-                                                    <button type="button" id="erapex-add-first-rule" class="button button-primary">
-                                                        <span class="dashicons dashicons-plus"></span> <?php esc_html_e( 'Add First Rule', 'erapex-shipping' ); ?>
-                                                    </button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    <?php else :
-                                        foreach ( $shipping_method->rules as $index => $rule ) :
-                                            $enabled = isset( $rule['enabled'] ) ? $rule['enabled'] : true;
-        
-                                        // Check if this rule was auto-disabled
-                                        $auto_disabled = isset( $rule['_auto_disabled'] ) && $rule['_auto_disabled'] === '1' ? '1' : '0';
-                                        // Build status class - add auto-disabled if needed
-                                        $status_class = $enabled ? 'enabled' : 'disabled';
-                                        if ( $auto_disabled === '1' ) {
-                                            $status_class .= ' auto-disabled';
-                                        }
-        
-                                        $status_icon = $enabled ? 'dashicons-unlock' : 'dashicons-lock';
-                                        $status_title = $enabled ? __( 'Enabled', 'erapex-shipping' ) : __( 'Disabled', 'erapex-shipping' );
-                                        if ( $auto_disabled === '1' ) {
-                                            $status_title = __( 'Auto-disabled (conflict)', 'erapex-shipping' );
-                                        }
-                                    ?>
-                                    <tr class="erapex-rule-row" data-index="<?php echo esc_attr( $index ); ?>">
-                                        <td class="erapex-col-checkbox">
-                                            <input type="checkbox"
-                                                   name="erapex_rule_checkbox[]"
-                                                   class="erapex-rule-checkbox"
-                                                   value="<?php echo esc_attr( $index ); ?>"
-                                                   title="<?php esc_attr_e( 'Select this rule', 'erapex-shipping' ); ?>">
-                                        </td>
-                                        <td class="erapex-col-name">
-                                            <input type="text"
-                                                   name="erapex_rules[<?php echo esc_attr( $index ); ?>][title]"
-                                                   class="erapex-rule-input erapex-rule-name"
-                                                   value="<?php echo esc_attr( isset( $rule['title'] ) ? $rule['title'] : '' ); ?>"
-                                                   placeholder="<?php esc_attr_e( 'Rule name', 'erapex-shipping' ); ?>"
-                                                   title="<?php esc_attr_e( 'Internal rule name for reference', 'erapex-shipping' ); ?>"
-                                                   style="font-size: 13px;">
-                                        </td>
-                                        <td class="erapex-col-destination">
-                                            <select name="erapex_rules[<?php echo esc_attr( $index ); ?>][destination]" class="erapex-rule-select erapex-destination-select" style="font-size: 13px;">
-                                                <option value="any" <?php selected( isset( $rule['destination'] ) ? $rule['destination'] : 'any', 'any' ); ?>><?php esc_html_e( 'Any Country', 'erapex-shipping' ); ?></option>
-                                                <option value="specific" <?php selected( isset( $rule['destination'] ) ? $rule['destination'] : 'any', 'specific' ); ?>><?php esc_html_e( 'Specific Countries', 'erapex-shipping' ); ?></option>
-                                            </select>
-                                            <?php if ( ( isset( $rule['destination'] ) ? $rule['destination'] : 'any' ) == 'specific' ) : ?>
-                                            <div class="erapex-countries-toggle">
-                                                <a href="#" class="erapex-toggle-countries"><?php esc_html_e( 'Select countries', 'erapex-shipping' ); ?></a>
-                                            </div>
-                                            <div class="erapex-countries-container" style="display: none;">
-                                                <select name="erapex_rules[<?php echo esc_attr( $index ); ?>][countries][]" class="erapex-countries-select" multiple="multiple" style="font-size: 13px; min-height: 80px;">
-                                                    <?php foreach ( $countries as $code => $name ) : ?>
-                                                    <option value="<?php echo esc_attr( $code ); ?>"
-                                                        <?php echo ( in_array( $code, isset( $rule['countries'] ) ? $rule['countries'] : array() ) ) ? 'selected' : ''; ?>>
-                                                        <?php echo esc_html( $name ); ?>
-                                                    </option>
-                                                    <?php endforeach; ?>
-                                                </select>
-                                            </div>
-                                            <?php endif; ?>
-                                        </td>
-                                        <td class="erapex-col-class">
-                                            <select name="erapex_rules[<?php echo esc_attr( $index ); ?>][shipping_class]" class="erapex-rule-select erapex-shipping-class-select" style="font-size: 13px;">
-                                                <!-- All Shipping Classes -->
-                                                <option value="" <?php selected( isset( $rule['shipping_class'] ) ? $rule['shipping_class'] : '', '' ); ?>>
-                                                    <?php esc_html_e( 'All Shipping Classes', 'erapex-shipping' ); ?>
-                                                </option>
-
-                                                <!-- No Shipping Class -->
-                                                <option value="no_class" <?php selected( isset( $rule['shipping_class'] ) ? $rule['shipping_class'] : '', 'no_class' ); ?>>
-                                                    <?php esc_html_e( 'No Shipping Class', 'erapex-shipping' ); ?>
-                                                </option>
-                                                
-                                                <?php
-                                                // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
-                                                // The following outputs contain $selected from selected() function
-                                                // which is properly escaped and safe to output.
-                                                ?>
-
-                                                <?php
-                                                // Generate specific shipping classes
-                                                foreach ($shipping_classes as $class) :
-                                                    $selected = selected( isset( $rule['shipping_class'] ) ? $rule['shipping_class'] : '', $class->slug, false );
-                                                    $option_value = $class->slug;
-                                                    $option_text = esc_html( $class->name );
-                                                ?>
-                                                <option value="<?php echo esc_attr( $option_value ); ?>" <?php echo $selected; ?>>
-                                                    <?php echo esc_html( $option_text ); ?>
-                                                </option>
-                                                <?php endforeach; ?>
-                                            </select>
-                                        </td>
-                                        <td class="erapex-col-weight">
-                                            <div class="erapex-range-container">
-                                                <div class="erapex-range-field">
-                                                    <input type="number"
-                                                           name="erapex_rules[<?php echo esc_attr( $index ); ?>][weight_from]"
-                                                           class="erapex-rule-input erapex-weight-from"
-                                                           value="<?php echo esc_attr( isset( $rule['weight_from'] ) ? $rule['weight_from'] : 0 ); ?>"
-                                                           step="0.0001" min="0" placeholder="<?php esc_attr_e( 'From (incl)', 'erapex-shipping' ); ?>"
-                                                           title="<?php
-                                                                $weight_from_title = esc_attr__( 'Minimum weight (inclusive)', 'erapex-shipping' );
-                                                                echo esc_attr( $weight_from_title );
-                                                           ?>"
-                                                           style="font-size: 13px;">
-                                                </div>
-                                                <span class="erapex-range-sep"><?php esc_html_e( 'to', 'erapex-shipping' ); ?></span>
-                                                <div class="erapex-range-field">
-                                                    <input type="number"
-                                                           name="erapex_rules[<?php echo esc_attr( $index ); ?>][weight_to]"
-                                                           class="erapex-rule-input erapex-weight-to"
-                                                           value="<?php echo esc_attr( isset( $rule['weight_to'] ) ? $rule['weight_to'] : '' ); ?>"
-                                                           step="0.0001" min="0" placeholder="<?php esc_attr_e( 'To (excl)', 'erapex-shipping' ); ?>"
-                                                           title="<?php
-                                                                
-                                                                $weight_to_title = esc_attr__( 'Maximum weight (exclusive)', 'erapex-shipping' );
-                                                                echo esc_attr( $weight_to_title );
-                                                           ?>"
-                                                           style="font-size: 13px;">
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="erapex-col-value">
-                                            <div class="erapex-range-container">
-                                                <div class="erapex-range-field">
-                                                    <input type="number"
-                                                           name="erapex_rules[<?php echo esc_attr( $index ); ?>][value_from]"
-                                                           class="erapex-rule-input erapex-value-from"
-                                                           value="<?php echo esc_attr( isset( $rule['value_from'] ) ? $rule['value_from'] : 0 ); ?>"
-                                                           step="0.0001" min="0" placeholder="<?php esc_attr_e( 'From (incl)', 'erapex-shipping' ); ?>"
-                                                           title="<?php esc_attr_e( 'Minimum order value (inclusive)', 'erapex-shipping' ); ?>"
-                                                           style="font-size: 13px;">
-                                                </div>
-                                                <span class="erapex-range-sep"><?php esc_html_e( 'to', 'erapex-shipping' ); ?></span>
-                                                <div class="erapex-range-field">
-                                                    <input type="number"
-                                                           name="erapex_rules[<?php echo esc_attr( $index ); ?>][value_to]"
-                                                           class="erapex-rule-input erapex-value-to"
-                                                           value="<?php echo esc_attr( isset( $rule['value_to'] ) ? $rule['value_to'] : '' ); ?>"
-                                                           step="0.0001" min="0" placeholder="<?php esc_attr_e( 'To (excl)', 'erapex-shipping' ); ?>"
-                                                           title="<?php esc_attr_e( 'Maximum order value (exclusive)', 'erapex-shipping' ); ?>"
-                                                           style="font-size: 13px;">
-                                                </div>
-                                            </div>
-                                        </td>
-                                        
-                                        <!-- Hook for extensions to add extra cells -->
-                                        <?php do_action( 'erapex_shipping_table_extra_cells', $index, $rule ); ?>
-                                        
-                                        <td class="erapex-col-cost">
-                                            <select name="erapex_rules[<?php echo esc_attr( $index ); ?>][cost_type]" class="erapex-rule-select erapex-cost-type" style="font-size: 13px; margin-bottom: 6px;">
-                                                <option value="flat" <?php selected( isset( $rule['cost_type'] ) ? $rule['cost_type'] : 'flat', 'flat' ); ?>><?php esc_html_e( 'Flat Rate', 'erapex-shipping' ); ?></option>
-                                                <option value="per_weight_unit" <?php selected( isset( $rule['cost_type'] ) ? $rule['cost_type'] : 'flat', 'per_weight_unit' ); ?>>
-                                                    <?php
-                                                    // translators: %s: Weight unit
-                                                    $per_unit_text = sprintf( __( 'Rate Per %s', 'erapex-shipping' ), esc_html( $weight_unit ) );
-                                                    echo esc_html( $per_unit_text );
-                                                    ?>
-                                                </option>
-                                                <option value="base_plus_per_weight" <?php selected( isset( $rule['cost_type'] ) ? $rule['cost_type'] : 'flat', 'base_plus_per_weight' ); ?>>
-                                                    <?php
-                                                    // translators: %s: Weight unit
-                                                    $base_plus_text = sprintf( __( 'Base + For First Weight + Additional Per %s', 'erapex-shipping' ), esc_html( $weight_unit ) );
-                                                    echo esc_html( $base_plus_text );
-                                                    ?>
-                                                </option>
-                                            </select>
-                                            <div class="erapex-cost-container">
-                                                <?php if ( ( isset( $rule['cost_type'] ) ? $rule['cost_type'] : 'flat' ) == 'flat' ) : ?>
-                                                <div class="erapex-cost-field">
-                                                    <input type="number"
-                                                           name="erapex_rules[<?php echo esc_attr( $index ); ?>][flat_cost]"
-                                                           class="erapex-rule-input erapex-flat-cost"
-                                                           value="<?php echo esc_attr( isset( $rule['flat_cost'] ) ? $rule['flat_cost'] : '' ); ?>"
-                                                           step="0.0001" min="0" placeholder="0.00"
-                                                           title="<?php esc_attr_e( 'Flat shipping cost', 'erapex-shipping' ); ?>"
-                                                           style="font-size: 13px;">
-                                                </div>
-                                                <?php elseif ( ( isset( $rule['cost_type'] ) ? $rule['cost_type'] : 'flat' ) == 'per_weight_unit' ) : ?>
-                                                <div class="erapex-cost-field">
-                                                    <input type="number"
-                                                           name="erapex_rules[<?php echo esc_attr( $index ); ?>][cost_per_weight]"
-                                                           class="erapex-rule-input erapex-cost-per-weight"
-                                                           value="<?php echo esc_attr( isset( $rule['cost_per_weight'] ) ? $rule['cost_per_weight'] : '' ); ?>"
-                                                           step="0.0001" min="0" placeholder="0.00"
-                                                           title="<?php
-                                                                // translators: %s: Weight unit
-                                                                $cost_per_weight_title = sprintf( esc_attr__( 'Cost per %s', 'erapex-shipping' ), esc_attr( $weight_unit ) );
-                                                                echo esc_attr( $cost_per_weight_title );
-                                                           ?>"
-                                                           style="font-size: 13px;">
-                                                </div>
-                                                <?php else : ?>
-                                                    <div class="erapex-cost-field">
-                                                        <input type="number"
-                                                               name="erapex_rules[<?php echo esc_attr( $index ); ?>][base_cost]"
-                                                               class="erapex-rule-input erapex-base-cost"
-                                                               value="<?php echo esc_attr( isset( $rule['base_cost'] ) ? $rule['base_cost'] : '' ); ?>"
-                                                               step="0.0001" min="0" placeholder="<?php esc_attr_e( 'Base', 'erapex-shipping' ); ?>"
-                                                               title="<?php esc_attr_e( 'Base rate for first weight', 'erapex-shipping' ); ?>"
-                                                               style="font-size: 13px;">
-                                                    </div>
-                                                    <div class="erapex-cost-field">
-                                                        <input type="number"
-                                                               name="erapex_rules[<?php echo esc_attr( $index ); ?>][base_weight_units]"
-                                                               class="erapex-rule-input erapex-base-weight-units"
-                                                               value="<?php echo esc_attr( isset( $rule['base_weight_units'] ) ? $rule['base_weight_units'] : 0 ); ?>"
-                                                               step="0.0001" min="0" placeholder="<?php esc_attr_e( 'For first weight', 'erapex-shipping' ); ?>"
-                                                               title="<?php esc_attr_e( 'First weight covered by base cost', 'erapex-shipping' ); ?>"
-                                                               style="font-size: 13px;">
-                                                    </div>
-                                                    <div class="erapex-cost-field">
-                                                        <input type="number"
-                                                               name="erapex_rules[<?php echo esc_attr( $index ); ?>][additional_per_weight]"
-                                                               class="erapex-rule-input erapex-additional-per-weight"
-                                                               value="<?php echo esc_attr( isset( $rule['additional_per_weight'] ) ? $rule['additional_per_weight'] : '' ); ?>"
-                                                               step="0.0001" min="0" placeholder="<?php
-                                                                     $add_per_unit_placeholder = esc_attr__( 'Additional cost per unit', 'erapex-shipping' );
-                                                                    echo esc_attr( $add_per_unit_placeholder );
-                                                               ?>"
-                                                               title="<?php
-                                                                    $additional_cost_title = esc_attr__( 'Additional cost per unit beyond first weight', 'erapex-shipping' );
-                                                                    echo esc_attr( $additional_cost_title );
-                                                               ?>"
-                                                               style="font-size: 13px;">
-                                                    </div>
-                                                <?php endif; ?>
-                                            </div>
-                                        </td>
-                                        <td class="erapex-col-actions">
-                                            <div class="erapex-actions-container">
-                                                <button type="button"
-                                                        class="erapex-action-button erapex-rule-status <?php echo esc_attr( $status_class ); ?>"
-                                                        title="<?php echo esc_attr( $status_title ); ?>"
-                                                        data-enabled="<?php echo $enabled ? '1' : '0'; ?>">
-                                                    <span class="dashicons <?php echo esc_attr( $status_icon ); ?>"></span>
-                                                </button>
-                                                <input type="hidden"
-                                                       name="erapex_rules[<?php echo esc_attr( $index ); ?>][enabled]"
-                                                       class="erapex-rule-enabled"
-                                                       value="<?php echo $enabled ? '1' : '0'; ?>">
-
-                                        <!-- Auto-disabled hidden field -->
-                                        <input type="hidden"
-                                           class="erapex-rule-auto-disabled"
-                                           name="erapex_rules[<?php echo esc_attr( $index ); ?>][_auto_disabled]"
-                                           value="<?php echo esc_attr( $auto_disabled ); ?>">
-
-                                                <button type="button"
-                                                        class="erapex-action-button erapex-remove-rule"
-                                                        title="<?php esc_attr_e( 'Remove', 'erapex-shipping' ); ?>">
-                                                    <span class="dashicons dashicons-trash"></span>
+            <!-- Rules Table Container -->
+            <div id="erapex-shipping-rules">
+                <div class="erapex-rules-container">
+                    <div class="erapex-rules-table-wrapper">
+                        <table class="erapex-rules-table" id="erapex-rules-table">
+                            <thead>
+                                <tr>
+                                    <th class="erapex-col-checkbox"><input type="checkbox" name="erapex_select_all" id="erapex-select-all" title="<?php esc_attr_e( 'Select all rules on this page', 'erapex-shipping' ); ?>"></th>
+                                    <th class="erapex-col-name"><?php esc_html_e( 'Rule Name', 'erapex-shipping' ); ?>
+                                        <span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'Internal name for reference. Auto-generated if left empty.', 'erapex-shipping' ); ?>"></span>
+                                    </th>
+                                    <th class="erapex-col-destination"><?php esc_html_e( 'Destination', 'erapex-shipping' ); ?>
+                                        <span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'Country restriction for this rule. Choose "Any Country" or select specific countries.', 'erapex-shipping' ); ?>"></span>
+                                    </th>
+                                    <th class="erapex-col-class"><?php esc_html_e( 'Shipping Class', 'erapex-shipping' ); ?>
+                                        <span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'Filter by product shipping class. "All Shipping Classes" applies only to products that have a shipping class assigned. "No Shipping Class" applies only to products without a shipping class.', 'erapex-shipping' ); ?>"></span>
+                                    </th>
+                                    <th class="erapex-col-weight">
+                                        <?php
+                                        // translators: %s: Weight unit (e.g., kg, lb)
+                                        $weight_label = sprintf( esc_html__( 'Weight (%s)', 'erapex-shipping' ), esc_html( $weight_unit ) );
+                                        echo esc_html( $weight_label );
+                                        ?>
+                                        <span class="woocommerce-help-tip" data-tip="<?php
+                                            $weight_tip_text = esc_attr__( 'Weight range. From (inclusive) to To (exclusive). Leave To empty = unlimited.', 'erapex-shipping' );
+                                            echo esc_attr( $weight_tip_text );
+                                        ?>"></span>
+                                    </th>
+                                    <th class="erapex-col-value">
+                                        <?php
+                                        // translators: %s: Currency symbol
+                                        $value_label = sprintf( esc_html__( 'Order Value (%s)', 'erapex-shipping' ), esc_html( $currency_symbol ) );
+                                        echo esc_html( $value_label );
+                                        ?>
+                                        <span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'Order value range. From (inclusive) to To (exclusive). Leave To empty = unlimited.', 'erapex-shipping' ); ?>"></span>
+                                    </th>
+                                    <?php do_action( 'erapex_shipping_table_extra_headers' ); ?>
+                                    <th class="erapex-col-cost">
+                                        <?php
+                                        // translators: %s: Currency symbol
+                                        $cost_label = sprintf( esc_html__( 'Cost (%s)', 'erapex-shipping' ), esc_html( $currency_symbol ) );
+                                        echo esc_html( $cost_label );
+                                        ?>
+                                        <span class="woocommerce-help-tip" data-tip="<?php
+                                            $tip_template = esc_attr__( 'Flat Rate: Fixed shipping cost<br>Rate Per %1$s: Cost per unit<br>Base + First %2$s + Additional/%3$s: Base cost for first weight + additional per unit beyond first weight', 'erapex-shipping' );
+                                            $tip_text = sprintf( $tip_template, $weight_unit, $weight_unit, $weight_unit );
+                                            echo esc_attr( $tip_text );
+                                        ?>"></span>
+                                    </th>
+                                    <th class="erapex-col-actions"><?php esc_html_e( 'Actions', 'erapex-shipping' ); ?>
+                                       <span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'Enable/disable or delete individual rules.', 'erapex-shipping' ); ?>"></span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="erapex-rules-body">
+                                <?php if ( empty( $page_rules ) ) : ?>
+                                    <tr class="erapex-no-rules">
+                                        <td colspan="8">
+                                            <div class="erapex-empty-state">
+                                                <p style="font-size: 14px;"><?php esc_html_e( 'No shipping rules defined.', 'erapex-shipping' ); ?></p>
+                                                <button type="button" id="erapex-add-first-rule" class="button button-primary">
+                                                    <span class="dashicons dashicons-plus"></span> <?php esc_html_e( 'Add First Rule', 'erapex-shipping' ); ?>
                                                 </button>
                                             </div>
                                         </td>
                                     </tr>
-                                    <?php endforeach; ?>
-                                    
-                                    <?php foreach ( $shipping_method->rules as $index => $rule ) : 
-                                        $rule_id = isset( $rule['_id'] ) ? $rule['_id'] : '';
-                                        if ( ! empty( $rule_id ) ) : ?>
-                                        <input type="hidden" id="_id_<?php echo esc_attr( $index ); ?>" 
-                                               name="erapex_rules[<?php echo esc_attr( $index ); ?>][_id]" 
-                                               value="<?php echo esc_attr( $rule_id ); ?>">
-                                    <?php endif; endforeach; ?>
-                                    
-                                    <?php endif; ?>
-                                </tbody>
-                            </table>
-                        </div>
+                                <?php else :
+                                    foreach ( $page_rules as $index => $rule ) :
+                                        self::render_rule_row( $offset + $index, $rule, $weight_unit, $currency_symbol, $countries, $shipping_classes );
+                                    endforeach;
+                                endif; ?>
+                            </tbody>
+                        </table>
+                    </div>
 
-                        <!-- Action Buttons -->
+                    <!-- Bottom toolbar: Actions (left) + Pagination (right) -->
+                    <div class="erapex-rules-bottom-toolbar">
                         <div class="erapex-rules-actions">
                             <button type="button" id="erapex-add-rule" class="button">
                                 <span class="dashicons dashicons-plus"></span> <?php esc_html_e( 'Add Rule', 'erapex-shipping' ); ?>
@@ -861,39 +634,323 @@ class Erapex_Shipping_Admin {
                             <button type="button" id="erapex-export-rules" class="button erapex-export-rules">
                                 <span class="dashicons dashicons-download"></span> <?php esc_html_e( 'Export', 'erapex-shipping' ); ?>
                             </button>
-                            
-                            <!-- Hook for extensions to add extra buttons -->
+
                             <?php do_action( 'erapex_shipping_after_export_button', $shipping_method ); ?>
 
-                            <!-- Validate & Save Button -->
-                            <button type="button"
-                                    id="erapex-validate-save"
-                                    class="button erapex-validate-save">
+                            <button type="button" id="erapex-validate-save" class="button erapex-validate-save">
                                 <span class="dashicons dashicons-yes-alt"></span> <?php esc_html_e( 'Check & Save Changes', 'erapex-shipping' ); ?>
                             </button>
                         </div>
 
-                        <!-- Hidden data field -->
-                        <input type="hidden"
-                               id="shipping_rules_data"
-                               name="shipping_rules_data"
-                               value="<?php
-                               $rules_data = is_object( $shipping_method ) && property_exists( $shipping_method, 'rules' )
-                                   ? $shipping_method->rules
-                                   : array();
+                        <div class="erapex-pagination-wrapper">
+                            <span class="erapex-pagination-info">
+                                <?php
+                                if ( $total_rules > $per_page ) {
+                                    printf(
+                                        /* translators: 1: Start index, 2: End index, 3: Total rules */
+                                        esc_html__( '%1$d–%2$d of %3$d', 'erapex-shipping' ),
+                                        $offset + 1,
+                                        min( $offset + $per_page, $total_rules ),
+                                        $total_rules
+                                    );
+                                } else {
+                                    printf(
+                                        /* translators: %d: Total rules */
+                                        esc_html__( 'Total: %d rules', 'erapex-shipping' ),
+                                        $total_rules
+                                    );
+                                }
+                                ?>
+                            </span>
 
-                               echo esc_attr( wp_json_encode( array(
-                                   'version' => ERAPEX_SHIPPING_VERSION,
-                                   'rules'   => is_array( $rules_data ) ? $rules_data : array(),
-                               ) ) );
-                               ?>">
+                            <div class="erapex-pagination-links">
+                                <?php if ( $total_rules > $per_page ) : ?>
+                                    <?php self::render_pagination_links( $current_page, $total_pages ); ?>
+                                <?php endif; ?>
+                            </div>
+
+                            <label class="erapex-per-page-label">
+                                <select class="erapex-per-page-select" title="<?php esc_attr_e( 'Rules per page', 'erapex-shipping' ); ?>">
+                                    <option value="10" <?php selected( $per_page, 10 ); ?>>10</option>
+                                    <option value="25" <?php selected( $per_page, 25 ); ?>>25</option>
+                                    <option value="50" <?php selected( $per_page, 50 ); ?>>50</option>
+                                    <option value="100" <?php selected( $per_page, 100 ); ?>>100</option>
+                                </select>
+                            </label>
+                        </div>
                     </div>
-                </div>
 
-              </td>
-          </tr>
+                    <!-- Hidden data field (full rules) -->
+                    <input type="hidden" id="shipping_rules_data" name="shipping_rules_data"
+                           value="<?php echo esc_attr( wp_json_encode( array(
+                               'version' => ERAPEX_SHIPPING_VERSION,
+                               'rules'   => is_array( $all_rules ) ? $all_rules : array(),
+                           ) ) ); ?>">
+                           
+                    <!-- Snapshot of last saved state, used to detect unsaved changes -->
+                    <input type="hidden"
+                           id="erapex-saved-rules-data"
+                           value="<?php echo esc_attr( wp_json_encode( array(
+                               'version' => ERAPEX_SHIPPING_VERSION,
+                               'rules'   => is_array( $all_rules ) ? $all_rules : array(),
+                           ) ) ); ?>">
+                </div>
+            </div>
+
+        </td>
+    </tr>
+    <?php
+    return ob_get_clean();
+    }
+
+    /**
+     * Render a single rule row.
+     *
+     * @since 2.1.1
+     * @param int    $index            Rule index in the full rules array.
+     * @param array  $rule             Rule data.
+     * @param string $weight_unit      Weight unit.
+     * @param string $currency_symbol  Currency symbol.
+         * @param array  $countries        List of countries.
+     * @param array  $shipping_classes List of shipping classes.
+     * @return void
+     */
+    public static function render_rule_row( $index, $rule, $weight_unit, $currency_symbol, $countries, $shipping_classes ) {
+        $enabled       = isset( $rule['enabled'] ) ? $rule['enabled'] : true;
+        $auto_disabled = isset( $rule['_auto_disabled'] ) && $rule['_auto_disabled'] === '1' ? '1' : '0';
+
+        $status_class = $enabled ? 'enabled' : 'disabled';
+        if ( $auto_disabled === '1' ) {
+            $status_class .= ' auto-disabled';
+        }
+
+        $status_icon  = $enabled ? 'dashicons-unlock' : 'dashicons-lock';
+        $status_title = $enabled ? __( 'Enabled', 'erapex-shipping' ) : __( 'Disabled', 'erapex-shipping' );
+        if ( $auto_disabled === '1' ) {
+            $status_title = __( 'Auto-disabled (conflict)', 'erapex-shipping' );
+        }
+
+        $cost_type = isset( $rule['cost_type'] ) ? $rule['cost_type'] : 'flat';
+        ?>
+        <tr class="erapex-rule-row" data-index="<?php echo esc_attr( $index ); ?>">
+            <td class="erapex-col-checkbox">
+                <input type="checkbox" class="erapex-rule-checkbox" value="<?php echo esc_attr( $index ); ?>">
+            </td>
+            <td class="erapex-col-name">
+                <input type="text" class="erapex-rule-input erapex-rule-name"
+                       value="<?php echo esc_attr( isset( $rule['title'] ) ? $rule['title'] : '' ); ?>">
+            </td>
+            <td class="erapex-col-destination">
+                <select class="erapex-rule-select erapex-destination-select">
+                    <option value="any" <?php selected( isset( $rule['destination'] ) ? $rule['destination'] : 'any', 'any' ); ?>>
+                        <?php esc_html_e( 'Any Country', 'erapex-shipping' ); ?>
+                    </option>
+                    <option value="specific" <?php selected( isset( $rule['destination'] ) ? $rule['destination'] : 'any', 'specific' ); ?>>
+                        <?php esc_html_e( 'Specific Countries', 'erapex-shipping' ); ?>
+                    </option>
+                </select>
+                <?php if ( ( isset( $rule['destination'] ) ? $rule['destination'] : 'any' ) == 'specific' ) : ?>
+                    <div class="erapex-countries-toggle">
+                        <a href="#" class="erapex-toggle-countries"><?php esc_html_e( 'Select countries', 'erapex-shipping' ); ?></a>
+                    </div>
+                    <div class="erapex-countries-container" style="display: none;">
+                        <select class="erapex-countries-select" multiple="multiple">
+                            <?php foreach ( $countries as $code => $name ) : ?>
+                                <option value="<?php echo esc_attr( $code ); ?>"
+                                    <?php echo in_array( $code, isset( $rule['countries'] ) ? $rule['countries'] : array() ) ? 'selected' : ''; ?>>
+                                    <?php echo esc_html( $name ); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                <?php endif; ?>
+            </td>
+            <td class="erapex-col-class">
+                <select class="erapex-rule-select erapex-shipping-class-select">
+                    <option value="" <?php selected( isset( $rule['shipping_class'] ) ? $rule['shipping_class'] : '', '' ); ?>>
+                        <?php esc_html_e( 'All Shipping Classes', 'erapex-shipping' ); ?>
+                    </option>
+                    <option value="no_class" <?php selected( isset( $rule['shipping_class'] ) ? $rule['shipping_class'] : '', 'no_class' ); ?>>
+                        <?php esc_html_e( 'No Shipping Class', 'erapex-shipping' ); ?>
+                    </option>
+                    <?php foreach ( $shipping_classes as $class ) : ?>
+                        <option value="<?php echo esc_attr( $class->slug ); ?>"
+                            <?php selected( isset( $rule['shipping_class'] ) ? $rule['shipping_class'] : '', $class->slug ); ?>>
+                            <?php echo esc_html( $class->name ); ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </td>
+            <td class="erapex-col-weight">
+                <div class="erapex-range-container">
+                    <input type="number" class="erapex-rule-input erapex-weight-from"
+                           value="<?php echo esc_attr( isset( $rule['weight_from'] ) ? $rule['weight_from'] : 0 ); ?>"
+                           step="0.0001" min="0" placeholder="<?php esc_attr_e( 'From', 'erapex-shipping' ); ?>">
+                    <span class="erapex-range-sep"><?php esc_html_e( 'to', 'erapex-shipping' ); ?></span>
+                    <input type="number" class="erapex-rule-input erapex-weight-to"
+                           value="<?php echo esc_attr( isset( $rule['weight_to'] ) ? $rule['weight_to'] : '' ); ?>"
+                           step="0.0001" min="0" placeholder="<?php esc_attr_e( 'To', 'erapex-shipping' ); ?>">
+                </div>
+            </td>
+            <td class="erapex-col-value">
+                <div class="erapex-range-container">
+                    <input type="number" class="erapex-rule-input erapex-value-from"
+                           value="<?php echo esc_attr( isset( $rule['value_from'] ) ? $rule['value_from'] : 0 ); ?>"
+                           step="0.0001" min="0" placeholder="<?php esc_attr_e( 'From', 'erapex-shipping' ); ?>">
+                    <span class="erapex-range-sep"><?php esc_html_e( 'to', 'erapex-shipping' ); ?></span>
+                    <input type="number" class="erapex-rule-input erapex-value-to"
+                           value="<?php echo esc_attr( isset( $rule['value_to'] ) ? $rule['value_to'] : '' ); ?>"
+                           step="0.0001" min="0" placeholder="<?php esc_attr_e( 'To', 'erapex-shipping' ); ?>">
+                </div>
+            </td>
+
+            <?php do_action( 'erapex_shipping_table_extra_cells', $index, $rule ); ?>
+
+            <td class="erapex-col-cost">
+                <select class="erapex-rule-select erapex-cost-type">
+                    <option value="flat" <?php selected( $cost_type, 'flat' ); ?>><?php esc_html_e( 'Flat Rate', 'erapex-shipping' ); ?></option>
+                    <option value="per_weight_unit" <?php selected( $cost_type, 'per_weight_unit' ); ?>>
+                        <?php printf( esc_html__( 'Rate Per %s', 'erapex-shipping' ), esc_html( $weight_unit ) ); ?>
+                    </option>
+                    <option value="base_plus_per_weight" <?php selected( $cost_type, 'base_plus_per_weight' ); ?>>
+                        <?php printf( esc_html__( 'Base + Per %s', 'erapex-shipping' ), esc_html( $weight_unit ) ); ?>
+                    </option>
+                </select>
+                <div class="erapex-cost-container">
+                    <?php if ( $cost_type === 'flat' ) : ?>
+                        <input type="number" class="erapex-rule-input erapex-flat-cost"
+                               value="<?php echo esc_attr( isset( $rule['flat_cost'] ) ? $rule['flat_cost'] : '' ); ?>"
+                               step="0.0001" min="0" placeholder="0.00">
+                    <?php elseif ( $cost_type === 'per_weight_unit' ) : ?>
+                        <input type="number" class="erapex-rule-input erapex-cost-per-weight"
+                               value="<?php echo esc_attr( isset( $rule['cost_per_weight'] ) ? $rule['cost_per_weight'] : '' ); ?>"
+                               step="0.0001" min="0" placeholder="0.00">
+                    <?php else : ?>
+                        <input type="number" class="erapex-rule-input erapex-base-cost"
+                               value="<?php echo esc_attr( isset( $rule['base_cost'] ) ? $rule['base_cost'] : '' ); ?>"
+                               step="0.0001" min="0" placeholder="<?php esc_attr_e( 'Base', 'erapex-shipping' ); ?>">
+                        <input type="number" class="erapex-rule-input erapex-base-weight-units"
+                               value="<?php echo esc_attr( isset( $rule['base_weight_units'] ) ? $rule['base_weight_units'] : 0 ); ?>"
+                               step="0.0001" min="0" placeholder="<?php esc_attr_e( 'First weight', 'erapex-shipping' ); ?>">
+                        <input type="number" class="erapex-rule-input erapex-additional-per-weight"
+                               value="<?php echo esc_attr( isset( $rule['additional_per_weight'] ) ? $rule['additional_per_weight'] : '' ); ?>"
+                               step="0.0001" min="0" placeholder="<?php esc_attr_e( 'Additional', 'erapex-shipping' ); ?>">
+                    <?php endif; ?>
+                </div>
+            </td>
+            <td class="erapex-col-actions">
+                <div class="erapex-actions-container">
+                    <button type="button" class="erapex-action-button erapex-rule-status <?php echo esc_attr( $status_class ); ?>"
+                            title="<?php echo esc_attr( $status_title ); ?>"
+                            data-enabled="<?php echo $enabled ? '1' : '0'; ?>">
+                        <span class="dashicons <?php echo esc_attr( $status_icon ); ?>"></span>
+                    </button>
+                    <input type="hidden" class="erapex-rule-id"
+               name="erapex_rules[<?php echo esc_attr( $index ); ?>][_id]"
+               value="<?php echo esc_attr( isset( $rule['_id'] ) ? $rule['_id'] : '' ); ?>">
+                    <input type="hidden" class="erapex-rule-enabled" value="<?php echo $enabled ? '1' : '0'; ?>">
+                    <input type="hidden" class="erapex-rule-auto-disabled" value="<?php echo esc_attr( $auto_disabled ); ?>">
+                    <button type="button" class="erapex-action-button erapex-remove-rule">
+                        <span class="dashicons dashicons-trash"></span>
+                    </button>
+                </div>
+            </td>
+        </tr>
         <?php
-        return ob_get_clean();
+        // Hidden _id field
+        $rule_id = isset( $rule['_id'] ) ? $rule['_id'] : '';
+        if ( ! empty( $rule_id ) ) {
+            ?>
+            <input type="hidden" id="_id_<?php echo esc_attr( $index ); ?>" value="<?php echo esc_attr( $rule_id ); ?>">
+            <?php
+        }
+    }
+
+    /**
+     * Render empty state row.
+     *
+     * @since 2.1.1
+     * @return void
+     */
+    public static function render_empty_state() {
+        ?>
+        <tr class="erapex-no-rules">
+            <td colspan="8">
+                <div class="erapex-empty-state">
+                    <p><?php esc_html_e( 'No shipping rules defined.', 'erapex-shipping' ); ?></p>
+                    <button type="button" id="erapex-add-first-rule" class="button button-primary">
+                        <span class="dashicons dashicons-plus"></span>
+                        <?php esc_html_e( 'Add First Rule', 'erapex-shipping' ); ?>
+                    </button>
+                </div>
+            </td>
+        </tr>
+        <?php
+    }
+
+    /**
+     * Render pagination links.
+     *
+     * @since 2.1.1
+     * @param int $current_page Current page number.
+     * @param int $total_pages  Total number of pages.
+     * @return void
+     */
+    public static function render_pagination_links( $current_page, $total_pages ) {
+        if ( $total_pages <= 1 ) {
+            return;
+        }
+        ?>
+        <div class="erapex-pagination-links">
+            <?php if ( $current_page > 1 ) : ?>
+                <a href="#" class="erapex-page-link" data-page="<?php echo esc_attr( $current_page - 1 ); ?>">&lsaquo;</a>
+            <?php endif; ?>
+
+            <?php
+            $start_page = max( 1, $current_page - 2 );
+            $end_page   = min( $total_pages, $current_page + 2 );
+
+            if ( $start_page > 1 ) {
+                self::render_page_link( 1 );
+                if ( $start_page > 2 ) {
+                    echo '<span class="erapex-pagination-ellipsis">&hellip;</span>';
+                }
+            }
+
+            for ( $i = $start_page; $i <= $end_page; $i++ ) {
+                self::render_page_link( $i, $i === $current_page );
+            }
+
+            if ( $end_page < $total_pages ) {
+                if ( $end_page < $total_pages - 1 ) {
+                    echo '<span class="erapex-pagination-ellipsis">&hellip;</span>';
+                }
+                self::render_page_link( $total_pages );
+            }
+            ?>
+
+            <?php if ( $current_page < $total_pages ) : ?>
+                <a href="#" class="erapex-page-link" data-page="<?php echo esc_attr( $current_page + 1 ); ?>">&rsaquo;</a>
+            <?php endif; ?>
+        </div>
+        <?php
+    }
+
+    /**
+     * Render a single pagination link.
+     *
+     * @since 2.1.1
+     * @param int  $page       Page number.
+     * @param bool $is_current Whether this is the current page.
+     * @return void
+     */
+    public static function render_page_link( $page, $is_current = false ) {
+        ?>
+        <a href="#" class="erapex-page-link <?php echo $is_current ? 'current' : ''; ?>"
+           data-page="<?php echo esc_attr( $page ); ?>">
+            <?php echo esc_html( $page ); ?>
+        </a>
+        <?php
     }
 
     /**

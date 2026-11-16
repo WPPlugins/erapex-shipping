@@ -53,6 +53,7 @@ class Erapex_Shipping_Ajax {
             'erapex_shipping_bulk_actions',
             'erapex_shipping_ajax_save_rules',
             'erapex_save_usage',
+            'erapex_shipping_load_rules_page',
         );
 
         foreach ($ajax_actions as $action) {
@@ -147,6 +148,7 @@ class Erapex_Shipping_Ajax {
                 'erapex_shipping_bulk_actions'      => 'bulk_actions',
                 'erapex_shipping_ajax_save_rules'   => 'ajax_save_rules',
                 'erapex_save_usage'                 => 'save_usage', 
+                'erapex_shipping_load_rules_page'   => 'ajax_load_rules_page',
             );
 
             if ( ! isset( $method_map[ $action ] ) ) {
@@ -165,6 +167,98 @@ class Erapex_Shipping_Ajax {
         } catch ( Exception $e ) {
             $this->send_error( 'Exception: ' . $e->getMessage(), 'server_error' );
         }
+    }
+    
+    /**
+     * AJAX handler for loading a page of rules.
+     *
+     * Returns HTML for the requested page. Does NOT modify any data.
+     *
+     * @since 2.1.1
+     * @return void
+     */
+    public function ajax_load_rules_page() {
+        // Verify nonce
+        $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+        if ( ! wp_verify_nonce( $nonce, 'erapex_shipping_admin_nonce' ) ) {
+            wp_send_json_error( array( 'message' => 'Security check failed' ) );
+            return;
+        }
+
+        if ( ! current_user_can( 'manage_woocommerce' ) ) {
+            wp_send_json_error( array( 'message' => 'Permission denied' ) );
+            return;
+        }
+
+        $instance_id = isset( $_POST['instance_id'] ) ? absint( $_POST['instance_id'] ) : 0;
+        $page        = isset( $_POST['page'] ) ? max( 1, absint( $_POST['page'] ) ) : 1;
+        $per_page    = isset( $_POST['per_page'] ) ? min( 100, max( 1, absint( $_POST['per_page'] ) ) ) : 10;
+
+        if ( ! $instance_id ) {
+            wp_send_json_error( array( 'message' => 'Invalid instance ID' ) );
+            return;
+        }
+
+        if ( ! class_exists( 'WC_Shipping_Zones' ) ) {
+            wp_send_json_error( array( 'message' => 'WooCommerce not available' ) );
+            return;
+        }
+
+        $shipping_method = WC_Shipping_Zones::get_shipping_method( $instance_id );
+        if ( ! $shipping_method || $shipping_method->id !== 'erapex_shipping' ) {
+            wp_send_json_error( array( 'message' => 'Invalid shipping method' ) );
+            return;
+        }
+
+        $shipping_method->load_rules();
+        $all_rules   = $shipping_method->rules;
+        $total_rules = count( $all_rules );
+        $total_pages = max( 1, ceil( $total_rules / $per_page ) );
+
+        if ( $page > $total_pages ) {
+            $page = $total_pages;
+        }
+
+        $offset     = ( $page - 1 ) * $per_page;
+        $page_rules = array_slice( $all_rules, $offset, $per_page );
+
+        $weight_unit     = get_option( 'woocommerce_weight_unit', 'kg' );
+        $currency_symbol = function_exists( 'get_woocommerce_currency_symbol' ) ? get_woocommerce_currency_symbol() : '$';
+
+        $countries = array();
+        if ( WC()->countries ) {
+            $countries = WC()->countries->get_countries();
+        }
+
+        $shipping_classes = get_terms( array(
+            'taxonomy'   => 'product_shipping_class',
+            'hide_empty' => false,
+            'orderby'    => 'name',
+        ) );
+
+        ob_start();
+        if ( empty( $page_rules ) ) {
+            Erapex_Shipping_Admin::render_empty_state();
+        } else {
+            foreach ( $page_rules as $index => $rule ) {
+                Erapex_Shipping_Admin::render_rule_row( $offset + $index, $rule, $weight_unit, $currency_symbol, $countries, $shipping_classes );
+            }
+        }
+        $html = ob_get_clean();
+
+        wp_send_json_success( array(
+            'html'         => $html,
+            'total_rules'  => $total_rules,
+            'total_pages'  => $total_pages,
+            'current_page' => $page,
+            'per_page'     => $per_page,
+            'offset'       => $offset,
+            // Return full rules so the client can reset its hidden field
+            'full_rules_data' => wp_json_encode( array(
+                'version' => ERAPEX_SHIPPING_VERSION,
+                'rules'   => $all_rules,
+            ) ),
+        ) );
     }
     
     /**
@@ -812,6 +906,22 @@ class Erapex_Shipping_Ajax {
             }
 
             $this->log_error("Validation complete - Valid: " . count($valid_rules) . ", Invalid: " . count($invalid_rules));
+            
+            // Deduplicate _id in imported rules
+            $seen_ids = array();
+            foreach ( $valid_rules as &$rule ) {
+                if ( ! empty( $rule['_id'] ) ) {
+                    if ( isset( $seen_ids[ $rule['_id'] ] ) ) {
+                        // Duplicate _id in import file — regenerate
+                        $rule['_id'] = uniqid( 'erapex_', true );
+                    }
+                    $seen_ids[ $rule['_id'] ] = true;
+                } else {
+                    $rule['_id'] = uniqid( 'erapex_', true );
+                    $seen_ids[ $rule['_id'] ] = true;
+                }
+            }
+            unset( $rule );
 
             $existing_rules = $this->get_rules_from_instance($instance_id);
 

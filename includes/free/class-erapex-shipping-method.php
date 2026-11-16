@@ -257,7 +257,7 @@ if ( ! class_exists( 'ERAPEX_Shipping_Method' ) ) {
          *
          * @return array Rules array
          */
-        private function get_rules_from_cache() {
+        public function get_rules_from_cache() {
             $cache_key = 'erapex_rules_' . $this->instance_id;
             $rules = wp_cache_get( $cache_key, $this->cache_group );
 
@@ -658,7 +658,7 @@ if ( ! class_exists( 'ERAPEX_Shipping_Method' ) ) {
         /**
          * Load rules from settings
          */
-        private function load_rules() {
+        public function load_rules() {
             $this->rules = $this->get_rules_from_cache();
         }
 
@@ -704,7 +704,14 @@ if ( ! class_exists( 'ERAPEX_Shipping_Method' ) ) {
 
             if ( $this->instance_id > 0 ) {
                 if ( class_exists( 'Erapex_Shipping_Admin' ) ) {
-                    $html .= Erapex_Shipping_Admin::generate_rules_table( $this );
+                    // phpcs:disable WordPress.Security.NonceVerification.Recommended
+                    $current_page = isset( $_GET['erapex_page'] ) ? absint( $_GET['erapex_page'] ) : 1;
+                    $per_page     = isset( $_GET['erapex_per_page'] ) ? absint( $_GET['erapex_per_page'] ) : 10;
+                    // phpcs:enable
+        
+                    $per_page = min( 100, max( 1, $per_page ) );
+
+                    $html .= Erapex_Shipping_Admin::generate_rules_table( $this, $current_page, $per_page );
                 }
             }
 

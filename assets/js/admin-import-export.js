@@ -102,7 +102,7 @@
                     
                     if (hasUnsavedChanges) {
                         exportScopeText += '<p class="unsaved-warning">' +
-                            '⚠️ Includes unsaved changes. Export will use current view.</p>';
+                            'Includes unsaved changes. Export will use current view.</p>';
                     }
                     
                     exportScopeText += '</div>';
@@ -113,7 +113,7 @@
                     
                     if (hasUnsavedChanges) {
                         exportScopeText += '<p class="unsaved-warning">' +
-                            '⚠️ Includes unsaved changes. Export will use current view.</p>';
+                            'Includes unsaved changes. Export will use current view.</p>';
                     }
                     
                     exportScopeText += '</div>';
@@ -223,7 +223,7 @@
                         var lines = content.split('\n');
                         var previewLines = lines.slice(0, 10).join('\n');
                         
-                        var header = '📋 JSON Preview (showing first 10 of ' + lines.length + ' lines):\n';
+                        var header = 'JSON Preview (showing first 10 of ' + lines.length + ' lines):\n';
                         $preview.text(header + previewLines + (lines.length > 10 ? '\n...' : ''));
                         
                         $dialog.find('#erapex-file-preview').show();
@@ -546,29 +546,55 @@
          * Replace existing rules with imported rules
          */
         replaceRulesWithImport: function(importedRules) {
-            if (!Array.isArray(importedRules)) {
-                return;
+            if (!Array.isArray(importedRules)) return;
+
+            // 1. Cancel pending debounce
+            if (ErapexShipping.Admin && ErapexShipping.Admin.updateDebounceTimer) {
+                clearTimeout(ErapexShipping.Admin.updateDebounceTimer);
+                ErapexShipping.Admin.updateDebounceTimer = null;
             }
-            
+
+            // 2. Clear DOM
             $('.erapex-rule-row').remove();
-            
-            if (importedRules.length === 0) {
-                if (ErapexShipping.Admin) {
-                    ErapexShipping.Admin.showNoRulesMessage();
+            $('.erapex-no-rules').remove();
+
+            // 3. Build new rules with _id
+            var newRules = importedRules.map(function(rule) {
+                var r = $.extend({}, rule);
+                if (!r._id || String(r._id).indexOf('erapex_tmp_') === 0) {
+                    r._id = 'erapex_tmp_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
                 }
-                return;
-            }
-            
-            importedRules.forEach(function(rule, index) {
-                if (ErapexShipping.Admin) {
-                    ErapexShipping.Admin.removeEmptyStateRow();
-                    ErapexShipping.Admin.addRuleRow(rule, index);
-                }
+                return r;
             });
-            
-            if (ErapexShipping.Admin) {
-                ErapexShipping.Admin.updateRulesJson();
+
+            // 4. Directly write hidden field — NO updateRulesJson() call
+            var newJson = JSON.stringify({
+                version: erapex_shipping_params.version,
+                rules: newRules
+            });
+            $('#shipping_rules_data').val(newJson);
+            $('#erapex-saved-rules-data').val(newJson);
+
+            // 5. Render rows
+            newRules.forEach(function(rule, index) {
+                if (ErapexShipping.Admin) {
+                   ErapexShipping.Admin.addRuleRow(rule, index);
+                }
+           });
+
+            // 6. Re-write after rendering (in case any event overwrote it)
+            $('#shipping_rules_data').val(newJson);
+            $('#erapex-saved-rules-data').val(newJson);
+
+            // 7. Update totals
+            $('#erapex-total-rules').val(newRules.length);
+            if (ErapexShipping.Pagination) {
+                ErapexShipping.Pagination.totalRules = newRules.length;
+                ErapexShipping.Pagination.totalPages = Math.ceil(newRules.length / ErapexShipping.Pagination.perPage) || 1;
+                ErapexShipping.Pagination.updatePaginationInfo();
+                ErapexShipping.Pagination.renderPaginationLinks();
             }
+
             if (ErapexShipping.BulkActions) {
                 ErapexShipping.BulkActions.clearSelection();
             }
