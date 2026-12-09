@@ -65,7 +65,7 @@ if ( ! class_exists( 'ERAPEX_Shipping_Method' ) ) {
 
             $this->id                 = 'erapex_shipping';
             $this->method_title       = __( 'Erapex Shipping', 'erapex-shipping' );
-            $this->method_description = __( 'Smart shipping rules for WooCommerce. Configure flexible shipping rates based on various conditions.', 'erapex-shipping' );
+            $this->method_description = __( 'Set shipping rules with conflict and rate validation before they go live.', 'erapex-shipping' );
 
             $this->supports = array(
                 'shipping-zones',

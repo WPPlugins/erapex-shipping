@@ -2935,3 +2935,30 @@
         min-width: 0;
     }
 }
+
+/* ==========================================================================
+   34. Review link
+   ========================================================================== */
+
+.erapex-review-link {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #8c8f94;
+    text-align: right;
+}
+
+.erapex-review-link a {
+    color: #2271b1;
+    text-decoration: none;
+}
+
+.erapex-review-link a:hover {
+    text-decoration: underline;
+}
+
+@media screen and (max-width: 782px) {
+    .erapex-review-link {
+        text-align: center;
+        margin-top: 15px;
+    }
+}

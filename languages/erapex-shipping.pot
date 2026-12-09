@@ -720,7 +720,15 @@ msgid "The Pain"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-admin.php
+msgid "Wrong shipping charges = lost customers and lost revenue"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
 msgid "The Fix"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Advanced conflict detection + simulator to test before launch"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-admin.php
@@ -732,15 +740,15 @@ msgid "Bulk edit all rules in 2 minutes"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-admin.php
-msgid "Wrong shipping charges = lost customers"
+msgid "See what Pro unlocks:"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-admin.php
-msgid "Auto-detect all conflicts & simulartor test first"
+msgid "Detect advanced conflicts before they cost you"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-admin.php
-msgid "See it in action:"
+msgid "Shipping simulator: test before launch → 0 risk"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-admin.php
@@ -748,19 +756,35 @@ msgid "Bulk edit: 4 hours → 2 minutes"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-admin.php
-msgid "Test before launch → Zero risk"
+msgid "Bulk copy rules in one click"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-admin.php
-msgid "Detect all rule conflicts"
+msgid "CSV import/export (Excel ready)"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-admin.php
-msgid "Save 10+ Hours"
+msgid "Volumetric weight & extended conditions"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-admin.php
-msgid "month"
+msgid "How Pro Pays For Itself"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Save $300+ per month"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Avoided shipping error:"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "per incident"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Time saved:"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-admin.php
@@ -768,19 +792,23 @@ msgid "hours"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-admin.php
-msgid "What's your time worth?"
+msgid "month"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-admin.php
-msgid "Time saved/month:"
+msgid "Reference rate:"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-admin.php
-msgid "Your hourly rate:"
+msgid "hour"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-admin.php
 msgid "Monthly value:"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Upgrade to Pro"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-admin.php
@@ -812,7 +840,7 @@ msgid "Erapex Shipping"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-method.php
-msgid "Smart shipping rules for WooCommerce. Configure flexible shipping rates based on various conditions."
+msgid "Set shipping rules with conflict and rate validation before they go live."
 msgstr ""
 
 #: includes/free/class-erapex-shipping-method.php
@@ -848,7 +876,7 @@ msgid "Bulk Edit"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-settings.php
-msgid "Full Shipping Class"
+msgid "Volumetric Weight & Extended Conditions"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-settings.php
@@ -1432,7 +1460,7 @@ msgid "Yes, I'd like to help make it better"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-settings.php
-msgid "Your privacy matters. No personal data is collected. Only anonymous data shared. Learn more"
+msgid "Your privacy matters. No personal data is collected — only anonymous usage data (plugin version, PHP version, WordPress version, and WooCommerce version) to improve the plugin. Learn more"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-settings.php
@@ -1468,11 +1496,11 @@ msgid "Smart shipping rules for WooCommerce. Auto-detect conflicts for 100% accu
 msgstr ""
 
 #: includes/free/class-erapex-shipping-settings.php (top status card)
-msgid "🚀 Upgrade to Pro: Save 10+ hours/month • Test before launch • Calculate 100% accurate shipping"
+msgid "🚀 Pro: Catch advanced rule conflicts before they cost you • Simulate shipping rates before launch • Save 10+ hours/month"
 msgstr ""
 
 #: includes/free/class-erapex-shipping.ph (global notice)
-msgid "🚀 Upgrade to Pro: Save 10+ hours/month • Test before launch • Calculate 100% accurate shipping"
+msgid "🚀 Pro: Catch advanced rule conflicts before they cost you • Simulate shipping rates before launch • Save 10+ hours/month"
 msgstr ""
 
 #: includes/free/class-erapex-shipping.php (plugin row link)
@@ -1481,18 +1509,6 @@ msgstr ""
 
 #: includes/free/class-erapex-shipping.php (plugin meta link)
 msgid "Upgrade to Pro"
-msgstr ""
-
-#: includes/free/class-erapex-shipping-admin.php (demo list)
-msgid "Bulk copy rules in one click"
-msgstr ""
-
-#: includes/free/class-erapex-shipping-admin.php (demo list)
-msgid "CSV import/export (Excel ready)"
-msgstr ""
-
-#: includes/free/class-erapex-shipping-admin.php (demo list)
-msgid "Volumetric weight & extended conditions"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-settings.php (free version license)
@@ -1516,7 +1532,7 @@ msgid "Advanced Conflict Safety"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-settings.php (advanced conflict detection desc)
-msgid "Detects conflicts in classes, dimensions & extended conditions"
+msgid "Detects conflicts in dimensions & extended conditions"
 msgstr ""
 
 #: includes/free/class-erapex-shipping-settings.php (responsive design)
@@ -1557,4 +1573,16 @@ msgstr ""
 
 #: includes/free/class-erapex-shipping-settings.php (enterprise features)
 msgid "Buy more, save more, make more"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Enjoying Erapex Shipping? %1$s · %2$s"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Leave a review"
+msgstr ""
+
+#: includes/free/class-erapex-shipping-admin.php
+msgid "Get support"
 msgstr ""

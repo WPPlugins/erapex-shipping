@@ -129,28 +129,28 @@ class Erapex_Shipping_Settings extends WC_Settings_Page {
         <div class="status-icon">🚚</div>
         <div class="status-content">
             <h2><?php esc_html_e( 'Erapex Shipping Free', 'erapex-shipping' ); ?></h2>
-            <p><?php esc_html_e( '🚀 Upgrade to Pro: Save 10+ hours/month • Test before launch • Calculate 100% accurate shipping', 'erapex-shipping' ); ?></p>
+            <p><?php esc_html_e( '🚀 Pro: Catch advanced rule conflicts before they cost you • Simulate shipping rates before launch • Save 10+ hours/month', 'erapex-shipping' ); ?></p>
 
             <div class="feature-badges">
+                <span class="feature-badge">
+                    <span class="dashicons dashicons-yes"></span> 
+                    <?php esc_html_e( 'Advanced Conflict Safety', 'erapex-shipping' ); ?>
+                </span>     
+                <span class="feature-badge">
+                    <span class="dashicons dashicons-yes"></span> 
+                    <?php esc_html_e( 'Shipping Simulator', 'erapex-shipping' ); ?>
+                </span>                
                 <span class="feature-badge">
                     <span class="dashicons dashicons-yes"></span> 
                     <?php esc_html_e( 'Bulk Edit', 'erapex-shipping' ); ?>
                 </span>
                 <span class="feature-badge">
                     <span class="dashicons dashicons-yes"></span> 
-                    <?php esc_html_e( 'Full Shipping Class', 'erapex-shipping' ); ?>
-                </span>
-                <span class="feature-badge">
-                    <span class="dashicons dashicons-yes"></span> 
-                    <?php esc_html_e( 'Shipping Simulator', 'erapex-shipping' ); ?>
-                </span>
-                <span class="feature-badge">
-                    <span class="dashicons dashicons-yes"></span> 
                     <?php esc_html_e( 'CSV Import/Export', 'erapex-shipping' ); ?>
-                </span>
+                </span>                
                 <span class="feature-badge">
                     <span class="dashicons dashicons-yes"></span> 
-                    <?php esc_html_e( 'Advanced Conflict Safety', 'erapex-shipping' ); ?>
+                    <?php esc_html_e( 'Volumetric Weight & Extended Conditions', 'erapex-shipping' ); ?>
                 </span>
             </div>
         </div>
@@ -321,10 +321,6 @@ class Erapex_Shipping_Settings extends WC_Settings_Page {
 
                         <div class="erapex-value-highlights">
                             <div class="erapex-value-item">
-                                <span class="dashicons dashicons-clock"></span>
-                                <span><strong><?php esc_html_e( 'Save 10+ hours/month', 'erapex-shipping' ); ?></strong> —  <?php esc_html_e( 'Bulk edit 50 rules in 2 minutes', 'erapex-shipping' ); ?></span>
-                            </div>
-                            <div class="erapex-value-item">
                                 <span class="dashicons dashicons-warning"></span>
                                 <span><strong><?php esc_html_e( 'Prevent costly mistakes', 'erapex-shipping' ); ?></strong>  — <?php esc_html_e( 'One incorrect shipping charge = $20+', 'erapex-shipping' ); ?></span>
                             </div>
@@ -332,6 +328,10 @@ class Erapex_Shipping_Settings extends WC_Settings_Page {
                                 <span class="dashicons dashicons-chart-area"></span>
                                 <span><strong><?php esc_html_e( 'Test before launch', 'erapex-shipping' ); ?></strong> —  <?php esc_html_e( 'Protect your profit margins', 'erapex-shipping' ); ?></span>
                             </div>
+                            <div class="erapex-value-item">
+                                <span class="dashicons dashicons-clock"></span>
+                                <span><strong><?php esc_html_e( 'Save 10+ hours/month', 'erapex-shipping' ); ?></strong> —  <?php esc_html_e( 'Bulk edit 50 rules in 2 minutes', 'erapex-shipping' ); ?></span>
+                            </div>                            
                         </div>
 
                         <ul class="erapex-plan-features erapex-pro-features">
@@ -346,21 +346,7 @@ class Erapex_Shipping_Settings extends WC_Settings_Page {
                                 <span class="dashicons dashicons-yes"></span>
                                 <div class="feature-text">
                                     <strong><?php esc_html_e( 'Advanced Conflict Safety', 'erapex-shipping' ); ?></strong>
-                                    <span class="feature-desc"><?php esc_html_e( 'Detects conflicts in classes, dimensions & extended conditions', 'erapex-shipping' ); ?></span>
-                                </div>
-                            </li>
-                            <li class="feature-yes feature-highlight">
-                                <span class="dashicons dashicons-yes"></span>
-                                <div class="feature-text">
-                                    <strong><?php esc_html_e( 'Bulk Edit Rules', 'erapex-shipping' ); ?></strong>
-                                    <span class="feature-desc"><?php esc_html_e( 'Save 10+ hours/month • 4 hours → 2 minutes', 'erapex-shipping' ); ?></span>
-                                </div>
-                            </li>
-                            <li class="feature-yes feature-highlight">
-                                <span class="dashicons dashicons-yes"></span>
-                                <div class="feature-text">
-                                    <strong><?php esc_html_e( 'CSV Import / Export', 'erapex-shipping' ); ?></strong>
-                                    <span class="feature-desc"><?php esc_html_e( 'Edit rules in Excel, deploy in seconds', 'erapex-shipping' ); ?></span>
+                                    <span class="feature-desc"><?php esc_html_e( 'Detects conflicts in dimensions & extended conditions', 'erapex-shipping' ); ?></span>
                                 </div>
                             </li>
                             <li class="feature-yes feature-highlight">
@@ -373,10 +359,24 @@ class Erapex_Shipping_Settings extends WC_Settings_Page {
                             <li class="feature-yes feature-highlight">
                                 <span class="dashicons dashicons-yes"></span>
                                 <div class="feature-text">
+                                    <strong><?php esc_html_e( 'Bulk Edit Rules', 'erapex-shipping' ); ?></strong>
+                                    <span class="feature-desc"><?php esc_html_e( 'Save 10+ hours/month • 4 hours → 2 minutes', 'erapex-shipping' ); ?></span>
+                                </div>
+                            </li>
+                            <li class="feature-yes feature-highlight">
+                                <span class="dashicons dashicons-yes"></span>
+                                <div class="feature-text">
                                     <strong><?php esc_html_e( 'Duplicate Rules', 'erapex-shipping' ); ?></strong>
                                     <span class="feature-desc"><?php esc_html_e( 'Copy existing rules in one click', 'erapex-shipping' ); ?></span>
                                 </div>
-                            </li>
+                            </li>                            
+                            <li class="feature-yes feature-highlight">
+                                <span class="dashicons dashicons-yes"></span>
+                                <div class="feature-text">
+                                    <strong><?php esc_html_e( 'CSV Import / Export', 'erapex-shipping' ); ?></strong>
+                                    <span class="feature-desc"><?php esc_html_e( 'Edit rules in Excel, deploy in seconds', 'erapex-shipping' ); ?></span>
+                                </div>
+                            </li>                            
                             <li class="feature-yes feature-highlight">
                                 <span class="dashicons dashicons-yes"></span>
                                 <div class="feature-text">
@@ -696,7 +696,7 @@ class Erapex_Shipping_Settings extends WC_Settings_Page {
 
             <div class="erapex-faq-cta">
                 <p><?php esc_html_e( 'Still have questions?', 'erapex-shipping' ); ?></p>
-                <a href="https://erapex.com/support/" target="_blank" rel="noopener noreferrer" class="button">
+                <a href="https://wordpress.org/support/plugin/erapex-shipping/" target="_blank" rel="noopener noreferrer" class="button">
                     <?php esc_html_e( 'Contact Support', 'erapex-shipping' ); ?> →
                 </a>
             </div>
@@ -724,7 +724,7 @@ class Erapex_Shipping_Settings extends WC_Settings_Page {
                        <?php esc_html_e( 'Yes, I\'d like to help make it better.', 'erapex-shipping' ); ?>
                    </label>
                    <p class="erapex-usage-hint">
-                       <?php esc_html_e( 'Your privacy matters. No personal data is collected. Only anonymous data shared.', 'erapex-shipping' ); ?>
+                       <?php esc_html_e( 'Your privacy matters. No personal data is collected — only anonymous usage data (plugin version, PHP version, WordPress version, and WooCommerce version) to improve the plugin.', 'erapex-shipping' ); ?>
                        <a href="https://erapex.com/privacy-policy/" target="_blank">
                           <?php esc_html_e( 'Learn more →', 'erapex-shipping' );?>
                        </a>

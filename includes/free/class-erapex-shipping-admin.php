@@ -411,21 +411,21 @@ class Erapex_Shipping_Admin {
             'pro_features_youre_missing'    => __( 'Pro Features You\'re Missing', 'erapex-shipping' ),
             'the_pain'                      => __( 'The Pain', 'erapex-shipping' ),
             'the_fix'                       => __( 'The Fix', 'erapex-shipping' ),
+            'overlapping_rules_cause_errors' => __( 'Wrong shipping charges = lost customers and lost revenue', 'erapex-shipping' ),
+            'automatic_conflict_detection'  => __( 'Advanced conflict detection + simulator to test before launch', 'erapex-shipping' ),
             'manually_editing_takes_hours'  => __( 'Manually editing 50+ shipping rules takes 4 hours', 'erapex-shipping' ),
-            'bulk_edit_in_minutes'          => __( 'Bulk edit all rules in 2 minutes', 'erapex-shipping' ),
-            'overlapping_rules_cause_errors' => __( 'Wrong shipping charges = lost customers', 'erapex-shipping' ),
-            'automatic_conflict_detection'  => __( 'Auto-detect all conflicts & simulartor test first', 'erapex-shipping' ),
-            'see_it_in_action'              => __( 'See it in action:', 'erapex-shipping' ),
+            'bulk_edit_in_minutes'          => __( 'Bulk edit all rules in 2 minutes', 'erapex-shipping' ),            
+            'see_it_in_action'              => __( 'See what Pro unlock:', 'erapex-shipping' ),
             'bulk_increase_all_rates'       => __( 'Bulk edit: 4 hours → 2 minutes', 'erapex-shipping' ),
-            'duplicate_rules_to_new_countries' => __( 'Test before launch → Zero risk', 'erapex-shipping' ),
+            'duplicate_rules_to_new_countries' => __( 'Shipping simulator: test before launch → 0 risk', 'erapex-shipping' ),
             'export_import_between_stores'  => __( 'Advanced conflict safety', 'erapex-shipping' ),
             'save_hours'                    => __( 'Save 10+ Hours', 'erapex-shipping' ),
             'per_year'                      => __( '/year', 'erapex-shipping' ),
             'month'                         => __( 'month', 'erapex-shipping' ),
             'hours'                         => __( 'hours', 'erapex-shipping' ),
-            'plus_accurate_shipping'        => __( "What's your time worth?", 'erapex-shipping' ),
-            'time_saved_per_month'          => __( 'Time saved/month:', 'erapex-shipping' ),
-            'your_hourly_rate'              => __( 'Your hourly rate:', 'erapex-shipping' ),
+            'plus_accurate_shipping'        => __( "Save $300+ per month", 'erapex-shipping' ),
+            'time_saved_per_month'          => __( 'Time saved:', 'erapex-shipping' ),
+            'your_hourly_rate'              => __( 'Reference rate:', 'erapex-shipping' ),
             'monthly_value'                 => __( 'Monthly value:', 'erapex-shipping' ),
             'no_risk_cancel_anytime'        => __( 'No risk. 14-day money-back. Cancel anytime.', 'erapex-shipping' ),
             'secure_payment'                => __( 'Secure payment', 'erapex-shipping' ),
@@ -591,6 +591,7 @@ class Erapex_Shipping_Admin {
                                         echo esc_html( $cost_label );
                                         ?>
                                         <span class="woocommerce-help-tip" data-tip="<?php
+                                            /* translators: 1: unit name, 2: unit name, 3: unit name */
                                             $tip_template = esc_attr__( 'Flat Rate: Fixed shipping cost<br>Rate Per %1$s: Cost per unit<br>Base + First %2$s + Additional/%3$s: Base cost for first weight + additional per unit beyond first weight', 'erapex-shipping' );
                                             $tip_text = sprintf( $tip_template, $weight_unit, $weight_unit, $weight_unit );
                                             echo esc_attr( $tip_text );
@@ -649,15 +650,15 @@ class Erapex_Shipping_Admin {
                                     printf(
                                         /* translators: 1: Start index, 2: End index, 3: Total rules */
                                         esc_html__( '%1$d–%2$d of %3$d', 'erapex-shipping' ),
-                                        $offset + 1,
-                                        min( $offset + $per_page, $total_rules ),
-                                        $total_rules
+                                        (int) $offset + 1,
+                                        (int) min( $offset + $per_page, $total_rules ),
+                                        (int) $total_rules
                                     );
                                 } else {
                                     printf(
                                         /* translators: %d: Total rules */
                                         esc_html__( 'Total: %d rules', 'erapex-shipping' ),
-                                        $total_rules
+                                        (int) $total_rules
                                     );
                                 }
                                 ?>
@@ -678,6 +679,18 @@ class Erapex_Shipping_Admin {
                                 </select>
                             </label>
                         </div>
+                    </div>
+                    
+                    <!-- Review link: own line, right-aligned -->
+                    <div class="erapex-review-link">
+                        <?php
+                        printf(
+                            /* translators: 1: Review link, 2: Support link */
+                            esc_html__( 'Enjoying Erapex Shipping? %1$s · %2$s', 'erapex-shipping' ),
+                            '<a href="https://wordpress.org/support/plugin/erapex-shipping/reviews/#new-post" target="_blank" rel="noopener">' . esc_html__( 'Leave a review', 'erapex-shipping' ) . '</a>',
+                            '<a href="https://wordpress.org/support/plugin/erapex-shipping/" target="_blank" rel="noopener">' . esc_html__( 'Get support', 'erapex-shipping' ) . '</a>'
+                        );
+                        ?>
                     </div>
 
                     <!-- Hidden data field (full rules) -->
@@ -810,10 +823,14 @@ class Erapex_Shipping_Admin {
                 <select class="erapex-rule-select erapex-cost-type">
                     <option value="flat" <?php selected( $cost_type, 'flat' ); ?>><?php esc_html_e( 'Flat Rate', 'erapex-shipping' ); ?></option>
                     <option value="per_weight_unit" <?php selected( $cost_type, 'per_weight_unit' ); ?>>
-                        <?php printf( esc_html__( 'Rate Per %s', 'erapex-shipping' ), esc_html( $weight_unit ) ); ?>
+                        <?php 
+                        /* translators: %s: weight unit, e.g. kg, lb */
+                        printf( esc_html__( 'Rate Per %s', 'erapex-shipping' ), esc_html( $weight_unit ) ); ?>
                     </option>
                     <option value="base_plus_per_weight" <?php selected( $cost_type, 'base_plus_per_weight' ); ?>>
-                        <?php printf( esc_html__( 'Base + Per %s', 'erapex-shipping' ), esc_html( $weight_unit ) ); ?>
+                        <?php 
+                        /* translators: %s: weight unit, e.g. kg, lb */
+                        printf( esc_html__( 'Base + Per %s', 'erapex-shipping' ), esc_html( $weight_unit ) ); ?>
                     </option>
                 </select>
                 <div class="erapex-cost-container">
@@ -996,22 +1013,22 @@ class Erapex_Shipping_Admin {
                             <div class="pain-fix-row">
                                 <div class="pain-card">
                                     <div class="pain-title">😫 <?php esc_html_e( 'The Pain', 'erapex-shipping' ); ?></div>
-                                    <div class="pain-text"><?php esc_html_e( 'Manually editing 50+ shipping rules takes 4 hours', 'erapex-shipping' ); ?></div>
+                                    <div class="pain-text"><?php esc_html_e( 'Wrong shipping charges = lost customers and lost revenue', 'erapex-shipping' ); ?></div>
                                 </div>
                                 <div class="fix-card">
                                     <div class="fix-title">✨ <?php esc_html_e( 'The Fix', 'erapex-shipping' ); ?></div>
-                                    <div class="fix-text"><?php esc_html_e( 'Bulk edit all rules in 2 minutes', 'erapex-shipping' ); ?></div>
+                                    <div class="fix-text"><?php esc_html_e( 'Advanced conflict detection + simulator to test before launch', 'erapex-shipping' ); ?></div>
                                 </div>
                             </div>
                             
                             <div class="pain-fix-row">
                                 <div class="pain-card">
                                     <div class="pain-title">😫 <?php esc_html_e( 'The Pain', 'erapex-shipping' ); ?></div>
-                                    <div class="pain-text"><?php esc_html_e( 'Wrong shipping charges = lost customers', 'erapex-shipping' ); ?></div>
+                                    <div class="pain-text"><?php esc_html_e( 'Manually editing 50+ shipping rules takes 4 hours', 'erapex-shipping' ); ?></div>
                                 </div>
                                 <div class="fix-card">
                                     <div class="fix-title">✨ <?php esc_html_e( 'The Fix', 'erapex-shipping' ); ?></div>
-                                    <div class="fix-text"><?php esc_html_e( 'Auto-detect all conflicts & simulartor test first', 'erapex-shipping' ); ?></div>
+                                    <div class="fix-text"><?php esc_html_e( 'Bulk edit all rules in 2 minutes', 'erapex-shipping' ); ?></div>
                                 </div>
                             </div>
                         </div>
@@ -1020,12 +1037,12 @@ class Erapex_Shipping_Admin {
                         <div class="demo-preview">
                             <div class="demo-header">
                                 <span class="dashicons dashicons-controls-play"></span>
-                                <span><?php esc_html_e( 'See it in action:', 'erapex-shipping' ); ?></span>
+                                <span><?php esc_html_e( 'See what Pro unlocks:', 'erapex-shipping' ); ?></span>
                             </div>
                             <div class="demo-list">
+                                <span>🔹 <?php esc_html_e( 'Detect advanced conflicts before they cost you', 'erapex-shipping' ); ?></span>
+                                <span>🔹 <?php esc_html_e( 'Shipping simulator: test before launch → 0 risk', 'erapex-shipping' ); ?></span>
                                 <span>🔹 <?php esc_html_e( 'Bulk edit: 4 hours → 2 minutes', 'erapex-shipping' ); ?></span>
-                                <span>🔹 <?php esc_html_e( 'Test before launch → Zero risk', 'erapex-shipping' ); ?></span>
-                                <span>🔹 <?php esc_html_e( 'Detect all rule conflicts', 'erapex-shipping' ); ?></span>
                                 <span>🔹 <?php esc_html_e( 'Bulk copy rules in one click', 'erapex-shipping' ); ?></span>
                                 <span>🔹 <?php esc_html_e( 'CSV import/export (Excel ready)', 'erapex-shipping' ); ?></span>
                                 <span>🔹 <?php esc_html_e( 'Volumetric weight & extended conditions', 'erapex-shipping' ); ?></span>
@@ -1036,22 +1053,26 @@ class Erapex_Shipping_Admin {
                     <!-- Right column: Offer + CTA -->
                     <div class="offer-section">
                         <div class="price">
-                            ⭐ <?php esc_html_e( 'Save 10+ Hours', 'erapex-shipping' ); ?> 
-                            <span class="price-period">/ <?php esc_html_e( 'month', 'erapex-shipping' ); ?></span>
+                            ⭐ <?php esc_html_e( 'How Pro Pays For Itself', 'erapex-shipping' ); ?> 
+                           
                         </div>
                         <div class="guarantee-badge">
-                            <?php esc_html_e( "What's your time worth?", 'erapex-shipping' ); ?>
+                            <?php esc_html_e( "Save $300+ per month", 'erapex-shipping' ); ?>
                         </div>
                         
                         <!-- ROI Calculator -->
                         <div class="roi-calculator">
                             <div class="roi-row">
-                                <span><?php esc_html_e( 'Time saved/month:', 'erapex-shipping' ); ?></span>
-                                <strong>10+ <?php esc_html_e( 'hours', 'erapex-shipping' ); ?></strong>
+                                <span><?php esc_html_e( 'Avoided shipping errors:', 'erapex-shipping' ); ?></span>
+                                <strong>$20+ <?php esc_html_e( 'per incident', 'erapex-shipping' ); ?></strong>
                             </div>
                             <div class="roi-row">
-                                <span><?php esc_html_e( 'Your hourly rate:', 'erapex-shipping' ); ?></span>
-                                <strong>$30</strong>
+                                <span><?php esc_html_e( 'Time saved:', 'erapex-shipping' ); ?></span>
+                                <strong>10+ <?php esc_html_e( 'hours', 'erapex-shipping' ); ?>/<?php esc_html_e( 'month', 'erapex-shipping' ); ?></strong>
+                            </div>
+                            <div class="roi-row">
+                                <span><?php esc_html_e( 'Reference rate:', 'erapex-shipping' ); ?></span>
+                                <strong>$30/<?php esc_html_e( 'hour', 'erapex-shipping' ); ?></strong>
                             </div>
                             <div class="roi-row roi-highlight-row">
                                 <span><?php esc_html_e( 'Monthly value:', 'erapex-shipping' ); ?></span>

@@ -4,15 +4,15 @@ Contributors: erapex
 Tags: WooCommerce shipping, shipping rules, weight shipping, value shipping, Table rate shipping
 Requires Plugins: WooCommerce
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 WC requires at least: 5.0
 WC tested up to: 11.3
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Create weight-based, value-based, and table rate shipping with smart conflict detection for WooCommerce.
+Weight, value, and table rate shipping with smart rule conflict detection — calculate accurate rates and avoid costly shipping errors.
 
 == Description ==
 
@@ -28,7 +28,7 @@ Create shipping rules that automatically calculate the right cost based on:
 
 = 🎯 100% Accurate Calculations =
 
-* Auto-detect rule conflicts before they cause problems. Our built-in conflict detection warns you when rules overlap, so you never lose customers to incorrect shipping charges.
+* Auto-detect rule conflicts before they cause problems. Our built-in conflict detection warns you when rules overlap, so you never lose customers to wrong shipping charges.
 
 = ⚡ Key Features =
 
@@ -57,13 +57,13 @@ Create shipping rules that automatically calculate the right cost based on:
 
 = 🔒 Upgrade to Pro =
 
-* Bulk edit - Edit 50+ rules in 2 minutes (was 4 hours)
+* Advanced conflict detection - Detects conflicts in extended conditions
 * Shipping simulator - Test rules before launch, avoid $20+ mistakes
+* Bulk edit - Edit 50+ rules in 2 minutes (was 4 hours)
+* Rule duplication - Copy existing rules in one click
 * CSV import/export - Edit rules in Excel, deploy in seconds
 * Dimensional weight - Charge by volumetric weight for large packages
 * Extended conditions - Item count, user role, day of week, and more
-* Rule duplication - Copy existing rules in one click
-* Advanced conflict detection - Detects conflicts in extended conditions
 
 [Learn more about Pro features](https://erapex.com/pricing/)
 
@@ -76,14 +76,14 @@ Create shipping rules that automatically calculate the right cost based on:
 | Basic conflict detection | ✅ | ✅ |
 | JSON import/export | ✅ | ✅ |
 | Bulk enable/disable/delete | ✅ | ✅ |
-| **Bulk edit rules** | ❌ | ✅ |
-| **Shipping simulator** | ❌ | ✅ |
-| **CSV import/export** | ❌ | ✅ |
-| **Bulk duplicate rules** | ❌ | ✅ |
 | **Advanced conflict detection** | ❌ | ✅ |
+| **Shipping simulator** | ❌ | ✅ |
+| **Bulk edit rules** | ❌ | ✅ |
+| **Bulk duplicate rules** | ❌ | ✅ |
+| **CSV import/export** | ❌ | ✅ |
 | **Dimensional weight** | ❌ | ✅ |
 | **Extended conditions** | ❌ | ✅ |
-| **Bulk add extended conditions** | ❌ | ✅ |
+| **Bulk edit extended conditions** | ❌ | ✅ |
 | **Official automatic updates** | ❌ | ✅ |
 | **Priority support** | ❌ | ✅ |
 
@@ -132,6 +132,10 @@ The plugin includes built-in conflict detection that warns you when rules overla
 Yes. Visit [erapex.com/pricing](https://erapex.com/pricing) for more information.
 
 == Changelog ==
+= 2.2.1 – 2026-12-08 =
+* Added: Review and support links below the rules table
+* Tested with WordPress 7.2
+
 = 2.2.0 – 2026-11-17 =
 * Added: Pagination support for rules table (10/25/50/100 rules per page)
 * Added: "Unsaved changes" warning when switching pages with pending edits

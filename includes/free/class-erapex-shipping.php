@@ -268,8 +268,8 @@ class Erapex_Shipping {
         $row_meta = array(
             'support' => sprintf(
                 '<a href="%s" target="_blank" rel="noopener">%s</a>',
-                esc_url( 'https://erapex.com/support/' ),
-                esc_html__( 'Support', 'erapex-shipping' )
+                esc_url( 'https://wordpress.org/support/plugin/erapex-shipping/' ),
+                esc_html__( 'Community Support', 'erapex-shipping' )
             ),
             'upgrade' => sprintf(
                 '<a href="%s" target="_blank" rel="noopener" style="color:#2271b1;font-weight:bold;">%s</a>',
@@ -358,10 +358,10 @@ class Erapex_Shipping {
              data-nonce="<?php echo esc_attr( $nonce ); ?>"
              data-ajaxurl="<?php echo esc_url( $ajax_url ); ?>">
             <div class="notice-container">
-                <div class="notice-icon-wrapper">🚚</div>
+                <div class="notice-icon-wrapper">ðŸšš</div>
                 <div class="notice-content">
                     <strong class="notice-title"><?php esc_html_e( 'Erapex Shipping', 'erapex-shipping' ); ?></strong>
-                    <span class="notice-text"><?php esc_html_e( '🚀 Upgrade to Pro: Save 10+ hours/month • Test before launch • Calculate 100% accurate shipping', 'erapex-shipping' ); ?></span>
+                    <span class="notice-text"><?php esc_html_e( 'ðŸš€ Pro: Catch advanced rule conflicts before they cost you â€¢ Simulate shipping rates before launch â€¢ Save 10+ hours/month', 'erapex-shipping' ); ?></span>
                 </div>
                 <div class="notice-actions">
                     <a href="https://erapex.com/pricing/" target="_blank" rel="noopener noreferrer" class="button button-primary notice-button">
